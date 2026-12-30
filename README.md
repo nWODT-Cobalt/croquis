@@ -26,11 +26,11 @@ Show a small upward chevron above the current tool and above Undo when enabled. 
 
 No backend, framework or build step proposed.
 
-## Decisions to make
+## Drawing and undo history
 
-- Should reopening restore the last canvas? Proposed default is to keep one sketch in IndexedDB on this device until cleared.
-- Should clearing be reversible? Proposed default is one Undo to recover an accidental clear.
-- Should the eraser remove parts of strokes or whole strokes? Proposed default is to erase only where the finger passes.
+- Start with a blank canvas on reopening. Keep drawings in memory only.
+- Clearing the canvas permanently discards the drawing and undo history. Disable Undo immediately after clearing.
+- Erase only the portions of strokes touched by the eraser. Undo restores those portions.
 
 ## Ideas for later
 
