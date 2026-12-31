@@ -9,12 +9,15 @@
 
 ## Toolbar
 
+- Use translucent CSS glass for the floating toolbar, tool picker, and carousel. Give Settings a more opaque tint. Use solid white if backdrop filtering is unavailable or reduced transparency is enabled.
+- Animate toolbar presses and panel transitions with Motion. Keep the History panel and Settings sheet visible as they ease back into the toolbar. Skip these animations when reduced motion is enabled.
+
 - Show markers as colored discs, pens as colored dots in white discs with a `#DEDEDE` outline, and the eraser as an eraser icon.
 - Tap the current tool to expand the toolbar horizontally. Tap a tool to select it and collapse the toolbar.
 - Swipe horizontally anywhere on the toolbar to expand it to about twice its usual height. Scroll a compact looping carousel above the thumb, with a full-height 1px grey divider on either side of Settings, the last item. Start with the current tool centered. Select the item aligned with the fixed black center line on release. Leave 5px between the tool preview and each of the two 8px line segments.
-- Open Settings from the gear in the tool picker or carousel. The toolbar morphs into a sheet two thirds of the viewport height, with matching left and right margins and the toolbar’s bottom offset. The sheet contains a title and close button.
-- Swipe vertically anywhere on the toolbar to replace it with the history timeline when edits exist. The timeline takes up at most half the visible viewport height. A black dash tracks the preview position. Drag up to preview earlier states and back down to restore edits before release. Release to keep the previewed state. The top has a `#FF2400` “Clear canvas” dot. The bottom has a black dot and reads “Go back to current” with the edit count. Cancelling the gesture preserves the original state.
-- Tap Undo to undo the last edit. Disable Undo when there are no edits.
+- Open Settings from the gear in the tool picker or carousel. The toolbar morphs into a sheet two thirds of the viewport height, with matching left and right margins and the toolbar’s bottom offset. The sheet contains a title and a close button in its own glass control.
+- Swipe vertically anywhere on the toolbar to morph it into a history panel the same width as the toolbar when edits exist. The timeline takes up at most half the visible viewport height. A black dash tracks the preview position. Drag up to preview earlier states and back down to restore edits before release. Release to keep the previewed state. The top has a `#FF2400` “Clear canvas” dot. The bottom has a black dot and reads “Go back to current” with the edit count. Cancelling the gesture preserves the original state.
+- Tap Undo to undo the last edit. The toolbar expands to reveal Undo after the first edit and shrinks to hide it when there are no edits.
 
 ## Offline operation
 
@@ -24,7 +27,7 @@ Serve only `public/` over HTTPS. Cache app assets only. Update the asset list an
 
 - Markers are 18 canvas units wide with 90% opacity. A single stroke has uniform opacity where it crosses itself. Separate strokes can build up ink.
 - Start with a blank canvas on reopening. Keep drawings in memory only.
-- Clearing the canvas permanently discards the drawing and undo history. Disable Undo immediately after clearing.
+- Clearing the canvas permanently discards the drawing and undo history. Hide Undo after clearing.
 - Erase only the portions of strokes touched by the eraser. Undo restores those portions.
 
 ## Ideas for later (unapproved)

@@ -1,6 +1,7 @@
 import { tools, icon } from './tools.js'
 import { config } from './config.js'
 import { lucideIcon } from './icons.js'
+import { animate, spring } from '../vendor/motion.js'
 
 const entries = [...tools, {
   name: 'Settings',
@@ -28,6 +29,91 @@ export function createToolbar(drawing, drawingActive) {
   let selected = 0
   let historyLength = 0
   let gesture
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+  const panelMotions = new WeakMap()
+  let returningPanel
+  let closingPanel
+
+  function morph(panel, from, duration) {
+    returningPanel?.remove()
+    panelMotions.get(panel)?.cancel()
+    if (reducedMotion.matches) return
+    const to = panel.getBoundingClientRect()
+    const start = `translateY(${from.bottom - to.bottom}px) scale(${from.width / to.width}, ${from.height / to.height})`
+    panelMotions.set(panel, animate(panel, { transform: [start, 'translateY(0px) scale(1, 1)'] }, {
+      type: spring, duration: duration / 1000, bounce: config.toolbar.morphBounce
+    }))
+  }
+
+  function returnToToolbar(from) {
+    returningPanel?.remove()
+    if (reducedMotion.matches) return
+    const to = controls.getBoundingClientRect()
+    const surface = document.createElement('div')
+    surface.className = 'panel glass-panel returning-panel'
+    surface.setAttribute('aria-hidden', 'true')
+    surface.style.width = from.width + 'px'
+    surface.style.height = from.height + 'px'
+    surface.style.bottom = dock.getBoundingClientRect().bottom - from.bottom + 'px'
+    dock.prepend(surface)
+    returningPanel = surface
+    const end = `translateY(${to.bottom - from.bottom}px) scale(${to.width / from.width}, ${to.height / from.height})`
+    animate(surface, { transform: ['translateY(0px) scale(1, 1)', end], opacity: [1, 0] }, {
+      type: spring,
+      duration: config.toolbar.panelMorphDuration / 1000,
+      bounce: 0,
+      onComplete: () => {
+        surface.remove()
+        if (returningPanel === surface) returningPanel = undefined
+      }
+    })
+  }
+
+  function closeIntoToolbar(panel, duration, restoreFocus = false) {
+    const from = panel.getBoundingClientRect()
+    panelMotions.get(panel)?.cancel()
+    showPalette(false)
+    if (reducedMotion.matches) {
+      panel.hidden = true
+      if (restoreFocus) current.focus()
+      return
+    }
+
+    closingPanel = panel
+    panel.inert = true
+    panel.style.setProperty('--close-bottom', dock.getBoundingClientRect().bottom - from.bottom + 'px')
+    panel.classList.add('closing-panel')
+    controls.style.visibility = 'hidden'
+    const surface = panel.getBoundingClientRect()
+    const to = controls.getBoundingClientRect()
+    const start = `translateY(0px) scale(${from.width / surface.width}, ${from.height / surface.height})`
+    const end = `translateY(${to.bottom - surface.bottom}px) scale(${to.width / surface.width}, ${to.height / surface.height})`
+    const children = Array.from(panel.children)
+    animate(children, { opacity: [1, 0] }, { duration: duration * 0.55 / 1000, ease: 'easeIn' })
+    animate(panel, { transform: [start, end] }, {
+      duration: duration / 1000,
+      ease: [0.32, 0.72, 0, 1],
+      onComplete: () => {
+        panel.hidden = true
+        panel.classList.remove('closing-panel')
+        panel.style.removeProperty('--close-bottom')
+        panel.style.removeProperty('transform')
+        children.forEach(child => child.style.removeProperty('opacity'))
+        panel.inert = false
+        controls.style.removeProperty('visibility')
+        closingPanel = undefined
+        if (restoreFocus) current.focus()
+      }
+    })
+  }
+
+  function setPressed(button, pressed) {
+    if (button && !reducedMotion.matches) {
+      animate(button, { scale: pressed ? config.toolbar.pressScale : 1 }, {
+        type: spring, duration: pressed ? 0.12 : 0.24, bounce: pressed ? 0 : config.toolbar.morphBounce
+      })
+    }
+  }
 
   const choices = entries.map((entry, index) => {
     const button = document.createElement('button')
@@ -53,9 +139,11 @@ export function createToolbar(drawing, drawingActive) {
   const wrap = index => ((index % entries.length) + entries.length) % entries.length
 
   function showPalette(open) {
+    const from = open ? controls.getBoundingClientRect() : null
     palette.hidden = !open
     controls.hidden = open
     current.ariaExpanded = open
+    if (from) morph(palette, from, config.toolbar.panelMorphDuration)
   }
 
   function select(index, focus = false) {
@@ -63,11 +151,15 @@ export function createToolbar(drawing, drawingActive) {
       openSettings()
       return
     }
+    const closing = !carousel.hidden ? carousel : !palette.hidden ? palette : null
+    const from = closing?.getBoundingClientRect()
+    carousel.hidden = true
     selected = index
     current.innerHTML = icon(tools[index])
     current.ariaLabel = tools[index].name + ', choose tool'
     choices.slice(0, settingsIndex).forEach((button, i) => button.ariaPressed = i === index)
     showPalette(false)
+    if (from) returnToToolbar(from)
     if (focus) current.focus()
   }
   select(selected)
@@ -78,20 +170,12 @@ export function createToolbar(drawing, drawingActive) {
     showPalette(false)
     controls.hidden = true
     settings.hidden = false
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const to = settings.getBoundingClientRect()
-      settings.animate([
-        { transform: `scale(${from.width / to.width}, ${from.height / to.height})` },
-        { transform: 'none' }
-      ], { duration: config.toolbar.settingsMorphDuration, easing: 'ease-out' })
-    }
+    morph(settings, from, config.toolbar.settingsMorphDuration)
     closeSettingsButton.focus()
   }
 
   function closeSettings() {
-    settings.hidden = true
-    showPalette(false)
-    current.focus()
+    if (!closingPanel) closeIntoToolbar(settings, config.toolbar.settingsMorphDuration, true)
   }
   closeSettingsButton.onclick = closeSettings
 
@@ -123,7 +207,7 @@ export function createToolbar(drawing, drawingActive) {
   }
 
   function scrubHistory(rise) {
-    const height = historyTrack.getBoundingClientRect().height
+    const height = parseFloat(getComputedStyle(historyTrack).height)
     const progress = Math.max(0, Math.min(1, rise / Math.max(1, height)))
     const undone = Math.floor(progress * historyLength)
     const remaining = historyLength - undone
@@ -146,21 +230,26 @@ export function createToolbar(drawing, drawingActive) {
     const dy = event.clientY - gesture.y
     if (!gesture.mode && Math.max(Math.abs(dx), Math.abs(dy)) >= 10) {
       const horizontal = Math.abs(dx) >= Math.abs(dy)
+      const from = (palette.hidden ? controls : palette).getBoundingClientRect()
       gesture.mode = horizontal ? 'tools' : 'history'
+      setPressed(gesture.button, false)
       showPalette(false)
       if (horizontal) {
         controls.hidden = true
+        panelMotions.get(carousel)?.cancel()
         carousel.hidden = false
         gesture.slotWidth = slots[0].getBoundingClientRect().width
         // The carousel slot halves the gap around a 24px icon. Scale the extra wrap gap with it.
         gesture.wrapSpace = Math.max(0, 2 * (gesture.slotWidth - 23))
         carouselTrack.style.setProperty('--wrap-space', gesture.wrapSpace + 'px')
+        morph(carousel, from, config.toolbar.panelMorphDuration)
       } else if (historyLength) {
         const historyLengthPx = Math.max(1, Math.min(260, gesture.y - 24, Math.max(64, historyLength * 26)))
         history.style.setProperty('--history-start', dock.getBoundingClientRect().bottom - gesture.y + 'px')
         historyTrack.style.setProperty('--history-length', historyLengthPx + 'px')
         controls.hidden = true
         history.hidden = false
+        morph(history, from, config.toolbar.panelMorphDuration)
       }
     }
     if (gesture.mode === 'tools') scrubTools(dx)
@@ -179,7 +268,7 @@ export function createToolbar(drawing, drawingActive) {
   }
 
   dock.onpointerdown = event => {
-    if (event.button !== 0 || gesture || drawingActive() || !settings.hidden) return
+    if (event.button !== 0 || gesture || closingPanel || drawingActive() || !settings.hidden) return
     dock.setPointerCapture(event.pointerId)
     gesture = {
       id: event.pointerId,
@@ -187,6 +276,7 @@ export function createToolbar(drawing, drawingActive) {
       y: event.clientY,
       button: event.target.closest('button')
     }
+    setPressed(gesture.button, true)
   }
   dock.onpointermove = track
   dock.onpointerup = dock.onpointercancel = dock.onlostpointercapture = event => {
@@ -195,20 +285,17 @@ export function createToolbar(drawing, drawingActive) {
     if (released) track(event)
     const finished = gesture
     gesture = undefined
+    if (!finished.mode) setPressed(finished.button, false)
 
     if (finished.mode === 'tools') {
-      if (released && finished.selection === settingsIndex) openSettings()
-      else {
-        carousel.hidden = true
-        select(released ? finished.selection : selected)
-      }
+      select(released ? finished.selection : selected)
     } else if (finished.mode === 'history') {
-      history.hidden = true
-      showPalette(false)
       if (finished.remaining !== undefined) {
         if (released) drawing.commitHistory(finished.remaining)
         else drawing.previewHistory(undefined)
       }
+      if (history.hidden) showPalette(false)
+      else closeIntoToolbar(history, config.toolbar.panelMorphDuration)
     } else if (released) tap(finished.button)
   }
 
@@ -221,21 +308,27 @@ export function createToolbar(drawing, drawingActive) {
     if (event.key !== 'Escape') return
     if (!settings.hidden) closeSettings()
     else if (!palette.hidden) {
+      const from = palette.getBoundingClientRect()
       showPalette(false)
+      returnToToolbar(from)
       current.focus()
     }
   }
 
   return {
-    busy: () => Boolean(gesture) || !settings.hidden,
+    busy: () => Boolean(gesture || closingPanel) || !settings.hidden,
     selected: () => tools[selected],
     setHistoryLength(length) {
       historyLength = length
       undo.disabled = length === 0
+      if (length) undo.removeAttribute('aria-hidden')
+      else undo.setAttribute('aria-hidden', 'true')
     },
     dismissPalette() {
       if (palette.hidden) return false
+      const from = palette.getBoundingClientRect()
       showPalette(false)
+      returnToToolbar(from)
       return true
     }
   }

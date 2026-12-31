@@ -1,9 +1,10 @@
-const cacheName = 'croquis-v18'
+const cacheName = 'croquis-v23'
 const files = [
   './', './index.html', './manifest.webmanifest', './css/style.css',
   './icons/icon-192.png', './icons/icon-512.png', './icons/LICENSE.lucide.txt',
   './js/app.js', './js/canvas.js', './js/config.js', './js/gestures.js', './js/icons.js',
-  './js/toolbar.js', './js/tools.js'
+  './js/toolbar.js', './js/tools.js',
+  './vendor/motion.js', './vendor/LICENSE.motion.txt'
 ]
 
 self.oninstall = event => event.waitUntil(

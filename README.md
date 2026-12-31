@@ -34,6 +34,7 @@ croquis/
 │   ├── css/
 │   │   └── style.css       Layout and appearance
 │   ├── icons/              Home Screen icons and Lucide license
+│   ├── vendor/             Local Motion bundle and license
 │   └── js/
 │       ├── app.js          App initialization
 │       ├── canvas.js       Rendering and undo history
@@ -47,6 +48,6 @@ croquis/
 └── README.md				This file
 ```
 
-Edit [`public/js/config.js`](public/js/config.js) to tweak ink colors, brush widths and opacity, the pen outline, the carousel divider, the timeline clear dot, or the Lucide icon colors and stroke widths. Each group includes a comment with the accepted values. Reload to try changes. For offline installs, bump the cache version in `public/sw.js`.
+Edit [`public/js/config.js`](public/js/config.js) to tweak inks, brush widths, toolbar styling, Lucide icons, and spring animations. Each group includes a comment with the accepted values. Reload to try changes. For offline installs, bump the cache version in `public/sw.js`.
 
 The Settings, Undo, and Close icons are from Lucide. See the [bundled license](public/icons/LICENSE.lucide.txt).

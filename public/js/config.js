@@ -25,7 +25,14 @@ export const config = {
     carouselDividerColor: '#DEDEDE',
     clearDotColor: '#FF2400',
 
-    // Duration of the toolbar-to-sheet animation, in milliseconds.
-    settingsMorphDuration: 220
+    // White tint opacity for the translucent toolbar and the Settings sheet, from 0 to 1.
+    glassOpacity: 0.62,
+    settingsGlassOpacity: 0.9,
+
+    // Spring durations in milliseconds. Bounce and press scale are ratios.
+    panelMorphDuration: 280,
+    settingsMorphDuration: 400,
+    morphBounce: 0.22,
+    pressScale: 0.88
   }
 }
