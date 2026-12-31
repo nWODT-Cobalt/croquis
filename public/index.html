@@ -8,6 +8,13 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="css/style.css">
 <canvas aria-label="Sketchpad. Draw with one finger, pan and zoom with two."></canvas>
+<aside id="install-banner" class="panel glass-panel" aria-label="Install Croquis" hidden>
+  <button id="install-action" type="button" aria-controls="install-help" aria-expanded="false">
+    Tap here to install Croquis on your device. Offline and private.
+  </button>
+  <button id="install-dismiss" type="button" aria-label="Dismiss install banner"></button>
+  <p id="install-help" aria-live="polite" hidden></p>
+</aside>
 <div id="dock">
   <div id="palette" class="panel glass-panel" role="group" aria-label="Drawing tools" hidden></div>
   <div id="carousel" class="panel glass-panel" aria-hidden="true" hidden>
@@ -20,8 +27,51 @@
     </div>
   </div>
   <section id="settings" class="panel glass-panel" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
-    <h2 id="settings-title">Settings</h2>
-    <button id="settings-close" class="panel glass-panel" aria-label="Close settings"></button>
+    <header class="settings-header">
+      <h2 id="settings-title">Croquis</h2>
+      <button id="settings-close" class="panel glass-panel" aria-label="Close settings"></button>
+    </header>
+    <div class="settings-content">
+      <div class="settings-links">
+        <div class="settings-share">
+          <span role="link" aria-disabled="true">Share app</span>
+          <span class="settings-url">nwodt-cobalt.github.io/croquis</span>
+        </div>
+        <span role="link" aria-disabled="true">User guide</span>
+      </div>
+      <hr>
+      <fieldset aria-label="Accent color">
+        <div class="settings-samples" id="accent-samples"></div>
+      </fieldset>
+      <fieldset aria-label="Paper pattern">
+        <div class="settings-samples" id="paper-samples">
+          <label>
+            <input type="radio" name="paper" value="dots" aria-label="Dot grid" autocomplete="off" checked>
+            <span class="paper-sample" data-paper="dots"></span>
+          </label>
+          <label>
+            <input type="radio" name="paper" value="lines" aria-label="Horizontal lines" autocomplete="off">
+            <span class="paper-sample" data-paper="lines"></span>
+          </label>
+          <label>
+            <input type="radio" name="paper" value="grid" aria-label="Square grid" autocomplete="off">
+            <span class="paper-sample" data-paper="grid"></span>
+          </label>
+          <label>
+            <input type="radio" name="paper" value="plain" aria-label="Plain white" autocomplete="off">
+            <span class="paper-sample" data-paper="plain"></span>
+          </label>
+        </div>
+      </fieldset>
+      <hr>
+      <footer class="settings-footer">
+        <span id="build-info">Local preview</span>
+        <span class="settings-footer-item">
+          <span aria-hidden="true">•</span>
+          <a href="https://github.com/nWODT-Cobalt/croquis" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </span>
+      </footer>
+    </div>
   </section>
   <div id="controls" class="panel glass-panel">
     <button id="current" aria-controls="palette" aria-expanded="false"></button>

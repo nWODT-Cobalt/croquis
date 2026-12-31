@@ -1,4 +1,9 @@
 export const config = {
+  canvas: {
+    // Locate camera animation in milliseconds, capped at 500. Use 0 for an instant fit.
+    locateDuration: 200
+  },
+
   // Hex colors shared by the marker and pen tools.
   inks: {
     natural: '#232323',

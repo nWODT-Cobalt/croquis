@@ -1,17 +1,19 @@
-import { tools, icon } from './tools.js'
+import { drawingTools, icon } from './tools.js'
 import { config } from './config.js'
 import { lucideIcon } from './icons.js'
 import { animate, spring } from '../vendor/motion.js'
 
-const entries = [...tools, {
+const settingsEntry = {
   name: 'Settings',
   action: true,
   markup: lucideIcon('settings')
-}]
-const settingsIndex = entries.length - 1
+}
 const entryIcon = entry => entry.action ? entry.markup : icon(entry)
 
 export function createToolbar(drawing, drawingActive) {
+  let tools = drawingTools()
+  const settingsIndex = tools.length
+  const entries = [...tools, settingsEntry]
   const dock = document.querySelector('#dock')
   const controls = document.querySelector('#controls')
   const current = document.querySelector('#current')
@@ -329,6 +331,12 @@ export function createToolbar(drawing, drawingActive) {
   return {
     busy: () => Boolean(gesture || closingPanel) || !settings.hidden,
     selected: () => tools[selected],
+    setAccent(color) {
+      tools = drawingTools(color)
+      entries.splice(0, settingsIndex, ...tools)
+      tools.forEach((tool, index) => choices[index].innerHTML = icon(tool))
+      current.innerHTML = icon(tools[selected])
+    },
     setLocateAvailable(available) {
       locatePanel.inert = !available
       locatePanel.classList.toggle('is-available', available)

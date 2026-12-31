@@ -1,3 +1,9 @@
+:root {
+  --paper-dot: radial-gradient(circle, #cdd0d5 .9px, transparent 1.25px);
+  --paper-line: #dce0e5;
+  --paper-horizontal: linear-gradient(to bottom, var(--paper-line) 1px, transparent 1px);
+  --paper-vertical: linear-gradient(to right, var(--paper-line) 1px, transparent 1px);
+}
 * {
   box-sizing: border-box;
   touch-action: none;
@@ -12,7 +18,7 @@ canvas {
   inset: 0;
   width: 100%;
   height: 100%;
-  background: radial-gradient(circle, #cdd0d5 .9px, transparent 1.25px) 0 0 / 24px 24px white;
+  background: var(--paper-dot) 0 0 / 24px 24px white;
   cursor: crosshair;
 }
 .marker-preview { background: transparent; pointer-events: none; }
@@ -86,6 +92,31 @@ button {
 }
 button:disabled { opacity: .27; pointer-events: none; }
 button:enabled:active { background: #f2f3f5; }
+
+#install-banner {
+  position: fixed;
+  top: calc(12px + env(safe-area-inset-top));
+  left: calc(12px + env(safe-area-inset-left));
+  right: calc(12px + env(safe-area-inset-right));
+  margin-inline: auto;
+  max-width: 500px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: 4px;
+  font: 15px/1.4 system-ui;
+}
+#install-banner[hidden] { display: none; }
+#install-action, #install-dismiss { width: auto; height: auto; min-height: 44px; }
+#install-action { padding: 8px 10px; text-align: left; font: inherit; }
+#install-dismiss { width: 44px; }
+#install-help {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 10px;
+  border-top: 1px solid #0001;
+  font-size: 14px;
+}
+#install-help[hidden] { display: none; }
 
 #controls {
   display: grid;
@@ -193,19 +224,85 @@ button:enabled:active { background: #f2f3f5; }
   width: calc(100vw - var(--dock-left) - var(--dock-right));
   height: calc(200vh / 3);
   height: calc(200dvh / 3);
-  align-items: flex-start;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: stretch;
   padding: 14px;
   transform-origin: left bottom;
   font-family: system-ui;
 }
-#settings-title { margin: 9px 0 0 7px; font-size: 20px; }
+.settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  padding-left: 7px;
+}
+#settings-title { margin: 0; font-size: 20px; }
 #settings-close {
   display: grid;
   width: 44px;
   height: 44px;
   border-radius: 50%;
 }
+.settings-content {
+  min-height: 0;
+  padding: 0 7px 4px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: #232323;
+  font-size: 16px;
+}
+.settings-content, .settings-content * { touch-action: pan-y; }
+.settings-content hr { margin: 12px 0; border: 0; border-top: 1px solid #dedede; }
+.settings-links { display: grid; justify-items: start; }
+.settings-links [role="link"], .settings-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.settings-share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 10px;
+}
+.settings-url { color: #626262; overflow-wrap: anywhere; }
+.settings-footer { color: #626262; font-size: 12px; text-align: center; }
+.settings-footer-item { white-space: nowrap; }
+.settings-content fieldset { min-width: 0; margin: 0 0 8px; padding: 0; border: 0; }
+.settings-samples {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.settings-samples label {
+  position: relative;
+  display: grid;
+  height: 44px;
+  padding-block: 5px;
+  cursor: pointer;
+}
+.settings-samples input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.settings-samples label span { border: 1px solid #0002; border-radius: 7px; }
+.settings-samples input:checked + span { outline: 2px solid #232323; outline-offset: 2px; }
+.settings-samples input:focus-visible + span { box-shadow: 0 0 0 6px #72727266; }
+.paper-sample { background: white 0 0 / 8px 8px; }
+[data-paper="dots"] { background-image: var(--paper-dot); }
+[data-paper="lines"] { background-image: var(--paper-horizontal); }
+[data-paper="grid"] { background-image: var(--paper-horizontal), var(--paper-vertical); }
+[data-paper="plain"] { background-image: none; }
 #carousel::before, #carousel::after {
   content: "";
   position: absolute;

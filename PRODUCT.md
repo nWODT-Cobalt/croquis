@@ -5,7 +5,7 @@
 - Fill the screen with a white dotted canvas. Drag to draw. Pan and zoom with photo-like gestures. Keep the drawing intact when switching between portrait and landscape.
 - Aim for the natural feel of [PencilKit](https://developer.apple.com/documentation/pencilkit/drawing-with-pencilkit) or [Excalidraw](https://excalidraw.com/). Offer marker and pen in Natural (`#232323`) and Accent (`#0117E6`), plus an eraser. Start with the Natural marker.
 - Float a small rounded toolbar near the lower left. Keep the rest of the canvas clear for drawing and screenshots.
-- Animate a separate glass Locate control in at the bottom right when panning or zooming leaves the drawing entirely out of view. Align it with the bottom of the main toolbar. Tap it to fit the full sketch above the toolbar without changing drawing history.
+- Animate a separate glass Locate control in at the bottom right when panning or zooming leaves the drawing entirely out of view. Align it with the bottom of the main toolbar. Tap it to ease the pan and zoom into a view of the full sketch above the toolbar in at most 500 ms. Use an instant fit with reduced motion. Locate leaves drawing history intact.
 - Support installation on a smartphone and offline use after installation. Keep drawing data on the device. No AI required.
 
 ## Toolbar
@@ -16,13 +16,17 @@
 - Show markers as colored discs, pens as colored dots in white discs with a `#DEDEDE` outline, and the eraser as an eraser icon.
 - Tap the current tool to expand the toolbar horizontally. Tap a tool to select it and collapse the toolbar.
 - Swipe horizontally anywhere on the toolbar to expand it to about twice its usual height. Scroll a compact looping carousel above the thumb, with a full-height 1px grey divider on either side of Settings, the last item. Start with the current tool centered. Select the item aligned with the fixed black center line on release. Leave 5px between the tool preview and each of the two 8px line segments.
-- Open Settings from the gear in the tool picker or carousel. The toolbar morphs into a sheet two thirds of the viewport height, with matching left and right margins and the toolbar’s bottom offset. The sheet contains a title and a close button in its own glass control.
+- Open the Croquis sheet from the gear in the tool picker or carousel. The toolbar morphs into a sheet two thirds of the viewport height, with matching left and right margins and the toolbar’s bottom offset. The sheet contains a close button in its own glass control and scrolls on shorter screens.
+- The Croquis sheet shows placeholder Share app and User guide links, with `nwodt-cobalt.github.io/croquis` in grey beside Share app. The body copy and URL are 16 px. Dividers separate those links, the drawing preferences, and the centered footer. Published builds show the GitHub Actions run number, UTC build date, and GitHub repository link, separated by bullets.
+- Two full-width rows of rounded rectangles preview the drawing preferences without visible headings. Accent choices are blue (`#0117E6`), red (`#FF2400`), orange (`#FF8200`), lime (`#E3FC01`), and green (`#00EA81`). The current accent applies to all accent marker and pen strokes, including existing strokes and strokes shown while rewinding. Paper samples offer dot grid, horizontal lines, square grid, and plain white. Blue and dot grid are the defaults. Both settings are saved locally and restored on reload and reopening, including offline.
 - Swipe vertically anywhere on the toolbar to morph it into a history panel the same width as the toolbar when edits exist. The timeline takes up at most half the visible viewport height. A black dash tracks the preview position. Drag up to preview earlier states and back down to restore edits before release. Release to keep the previewed state. The top has a `#FF2400` “Clear canvas” dot. The bottom has a black dot and reads “Go back to current” with the edit count. Cancelling the gesture preserves the original state.
 - Tap Undo to undo the last edit. The toolbar expands to reveal Undo after the first edit and shrinks to hide it when there are no edits.
 
 ## Offline operation
 
-Publish only `public/` from `main` over HTTPS on GitHub Pages. Cache app assets only. Update the asset list and bump the cache version in `public/sw.js` when changing cached files.
+- Show a dismissible floating install banner at the top of the canvas in secure browser tabs. Hide it when Croquis runs as an installed web app. Remember dismissal in the browser.
+
+Publish only `public/` from `main` over HTTPS on GitHub Pages. Cache app assets only. Update the asset list and bump the local cache version in `public/sw.js` when changing cached files. Each published build uses an offline cache keyed to the workflow run ID and attempt.
 
 ## Drawing and undo history
 
@@ -33,20 +37,21 @@ Publish only `public/` from `main` over HTTPS on GitHub Pages. Cache app assets 
 
 ## Ideas for later (unapproved)
 
-- Haptics
-
-
-- Accent color selection, paper selection, remembered on the device across sessions
 - Help hint
-
-- Dark mode
-- Mouse cursor previews on the canvas: a large circle for the marker, a small circle for the pen, and an outlined circle for the eraser
-- Palette parallax
-- Sharing
-- File management
-- Larger screens
-- App and icon themes
 - Accessibility / tooltips
+- Shortcut on Jorico
+
+- Localization
+- Right handed/left handed
+- Dark mode
+- Proper export/sharing
+- App and icon themes
+
+- Larger screens
+- Mouse cursor previews on the canvas: a large circle for the marker, a small circle for the pen, and an outlined circle for the eraser
+- File management
+
+- ~~Haptics~~ (no reliable lib)
 
 ## References
 

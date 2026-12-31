@@ -2,11 +2,11 @@ import { config } from './config.js'
 
 const { inks, brushes } = config
 
-export const tools = [
+export const drawingTools = (accent = inks.accent) => [
   { name: 'Natural marker', kind: 'marker', color: inks.natural, ...brushes.marker },
-  { name: 'Accent marker', kind: 'marker', color: inks.accent, ...brushes.marker },
+  { name: 'Accent marker', kind: 'marker', accent: true, color: accent, ...brushes.marker },
   { name: 'Natural pen', kind: 'pen', color: inks.natural, ...brushes.pen },
-  { name: 'Accent pen', kind: 'pen', color: inks.accent, ...brushes.pen },
+  { name: 'Accent pen', kind: 'pen', accent: true, color: accent, ...brushes.pen },
   { name: 'Eraser', kind: 'eraser', ...brushes.eraser }
 ]
 

@@ -26,6 +26,44 @@ jobs:
         with:
           persist-credentials: false
       - uses: actions/configure-pages@v5
+      - name: Stamp build details
+        run: |
+          python3 - <<'PY'
+          from datetime import datetime, timezone
+          from pathlib import Path
+          import os
+          import re
+
+          run_number = int(os.environ["GITHUB_RUN_NUMBER"])
+          run_id = int(os.environ["GITHUB_RUN_ID"])
+          run_attempt = int(os.environ["GITHUB_RUN_ATTEMPT"])
+          today = datetime.now(timezone.utc).date()
+          date_label = f"{today:%B} {today.day}, {today.year}"
+
+          index = Path("public/index.html")
+          html = index.read_text(encoding="utf-8")
+          build_label = '<span id="build-info">Local preview</span>'
+          if html.count(build_label) != 1:
+              raise ValueError("Expected exactly one local build label")
+          build_details = (
+              f'<span id="build-info">Build {run_number}</span> '
+              f'<span class="settings-footer-item"><span aria-hidden="true">•</span> '
+              f'Updated <time datetime="{today.isoformat()}">{date_label}</time></span>'
+          )
+
+          worker = Path("public/sw.js")
+          script, replacements = re.subn(
+              r"^const cacheName = 'croquis-v\d+'$",
+              f"const cacheName = 'croquis-pages-{run_id}-{run_attempt}'",
+              worker.read_text(encoding="utf-8"),
+              flags=re.MULTILINE,
+          )
+          if replacements != 1:
+              raise ValueError("Expected exactly one local cache name")
+
+          index.write_text(html.replace(build_label, build_details), encoding="utf-8")
+          worker.write_text(script, encoding="utf-8")
+          PY
       - uses: actions/upload-pages-artifact@v4
         with:
           path: public/

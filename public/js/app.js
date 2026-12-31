@@ -2,6 +2,8 @@ import { createDrawing } from './canvas.js'
 import { bindGestures } from './gestures.js'
 import { createToolbar } from './toolbar.js'
 import { config } from './config.js'
+import { setupInstallBanner } from './install.js'
+import { setupSettings } from './settings.js'
 
 const root = document.documentElement
 const { penOutlineColor, carouselDividerColor, clearDotColor } = config.toolbar
@@ -49,4 +51,9 @@ if (keepPreviewDrawing) {
 }
 
 document.oncontextmenu = e => e.preventDefault()
+setupSettings(canvas, color => {
+  toolbar.setAccent(color)
+  drawing.setAccent(color)
+})
+setupInstallBanner()
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js')

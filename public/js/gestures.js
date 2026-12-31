@@ -18,6 +18,7 @@ export function bindGestures(canvas, drawing, toolbar) {
   canvas.onpointerdown = e => {
     if (e.button !== 0 || toolbar.busy()) return
     if (toolbar.dismissPalette()) return
+    drawing.cancelLocate()
     canvas.setPointerCapture(e.pointerId)
     fingers.set(e.pointerId, point(e))
     if (fingers.size >= 2) {

@@ -1,3 +1,5 @@
+import { config } from './config.js'
+
 const midpoint = (a,b) => ({ x: (a.x+b.x)/2, y: (a.y+b.y)/2 })
 
 function includePoint(bounds, x, y, radius) {
@@ -35,21 +37,25 @@ export function createDrawing(canvas, onHistoryChange, { keepPreviewDrawing, pre
   canvas.after(preview)
   const previewCtx = preview.getContext('2d')
   const edits = previewState?.edits.map(({ brush, commands, bounds }) => ({
-    brush, commands, bounds: bounds ?? boundsFromCommands(commands, brush.width),
+    // Older preview snapshots identify accent brushes by name.
+    brush: { ...brush, accent: brush.accent ?? brush.name?.startsWith('Accent ') },
+    commands, bounds: bounds ?? boundsFromCommands(commands, brush.width),
     path: new Path2D(commands.join(' '))
   })) ?? []
   let { x = 0, y = 0, zoom = 1 } = previewState ?? {}
   let minZoom = Math.min(0.4, zoom)
   let ratio = 1
+  let accentColor = config.inks.accent
   let stroke
   let visibleEdits
   let inkBounds
   let overviewHasInk
+  let locateFrame
 
   function paint({path, brush}, target = ctx) {
     target.globalAlpha = target === previewCtx ? 1 : brush.opacity ?? 1
     target.globalCompositeOperation = brush.color ? 'source-over' : 'destination-out'
-    target.strokeStyle = brush.color || 'black'
+    target.strokeStyle = brush.accent ? accentColor : brush.color || 'black'
     target.lineCap = target.lineJoin = 'round'
     target.lineWidth = brush.width
     target.stroke(path)
@@ -75,7 +81,14 @@ export function createDrawing(canvas, onHistoryChange, { keepPreviewDrawing, pre
     onHistoryChange(edits.length)
   }
 
+  function setAccent(color) {
+    if (color === accentColor) return
+    accentColor = color
+    redraw()
+  }
+
   new ResizeObserver(() => {
+    cancelLocate()
     ratio = devicePixelRatio
     preview.width = canvas.width = Math.round(canvas.clientWidth * ratio)
     preview.height = canvas.height = Math.round(canvas.clientHeight * ratio)
@@ -186,8 +199,15 @@ export function createDrawing(canvas, onHistoryChange, { keepPreviewDrawing, pre
     onLocateChange(!visible && drawingHasInk())
   }
 
+  function cancelLocate() {
+    if (locateFrame === undefined) return
+    cancelAnimationFrame(locateFrame)
+    locateFrame = undefined
+  }
+
   function locate(toolbarTop) {
     if (!inkBounds) return
+    cancelLocate()
     const { left, top, right, bottom } = inkBounds
     const margin = 24
     const width = canvas.clientWidth
@@ -196,8 +216,37 @@ export function createDrawing(canvas, onHistoryChange, { keepPreviewDrawing, pre
       Math.max(1, width - margin * 2) / (right - left),
       Math.max(1, height - margin * 2) / (bottom - top))
     minZoom = Math.min(0.4, scale)
-    setView({ x: width / 2, y: height / 2 }, { x: (left + right) / 2, y: (top + bottom) / 2 }, scale)
-    checkLocation()
+    const from = { x, y, zoom }
+    const to = {
+      x: width / 2 - (left + right) / 2 * scale,
+      y: height / 2 - (top + bottom) / 2 * scale,
+      zoom: scale
+    }
+    const duration = matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? 0 : Math.min(500, Math.max(0, config.canvas.locateDuration))
+    if (!duration) {
+      ({ x, y, zoom } = to)
+      redraw()
+      checkLocation()
+      return
+    }
+
+    onLocateChange?.(false)
+    const start = performance.now()
+    function move(timestamp) {
+      const progress = Math.min(1, Math.max(0, (timestamp - start) / duration))
+      const eased = progress * progress * (3 - 2 * progress)
+      x = from.x + (to.x - from.x) * eased
+      y = from.y + (to.y - from.y) * eased
+      zoom = from.zoom + (to.zoom - from.zoom) * eased
+      redraw()
+      if (progress < 1) locateFrame = requestAnimationFrame(move)
+      else {
+        locateFrame = undefined
+        checkLocation()
+      }
+    }
+    locateFrame = requestAnimationFrame(move)
   }
 
   function previewHistory(count) {
@@ -207,6 +256,7 @@ export function createDrawing(canvas, onHistoryChange, { keepPreviewDrawing, pre
   }
 
   function commitHistory(count) {
+    cancelLocate()
     edits.length = count
     visibleEdits = undefined
     updateInkBounds()
@@ -218,5 +268,5 @@ export function createDrawing(canvas, onHistoryChange, { keepPreviewDrawing, pre
     return { x, y, zoom, edits: edits.map(({ brush, commands, bounds }) => ({ brush, commands, bounds })) }
   }
 
-  return { begin, extend, end, previewHistory, commitHistory, setView, world, snapshot, checkLocation, locate, get zoom() { return zoom } }
+  return { begin, extend, end, previewHistory, commitHistory, setAccent, setView, world, snapshot, checkLocation, locate, cancelLocate, get zoom() { return zoom } }
 }
