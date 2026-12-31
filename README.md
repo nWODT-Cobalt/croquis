@@ -13,10 +13,11 @@ Launch Croquis from your home screen once while online. After that, you can sket
 
 ## Sketching
 
-- **Switch tools** by tapping the current tool, then tapping a new one. For a shortcut, drag up from the current tool and release over your choice.
+- **Draw** with a wide, slightly translucent marker or a fine pen in black or blue.
+- **Switch tools** by tapping the current tool to expand the toolbar, then tapping your choice. You can also swipe left or right anywhere on the toolbar and release when the brackets frame the tool you want.
 - **Move around** with two fingers. Drag to pan or pinch to zoom. Rotate your phone to switch between portrait and landscape.
 - **Erase** just the parts you touch. Tap **Undo** to reverse your last stroke or restore what you erased.
-- **Start over** by holding **Undo** or dragging up from it.
+- **Rewind** by dragging up anywhere on the toolbar. Drag back down to restore edits before releasing. Release at the top of the timeline to clear the canvas.
 - **Save a sketch** by taking a screenshot.  Drawings stay in memory on your device. Reloading the app starts a blank canvas.
 
 

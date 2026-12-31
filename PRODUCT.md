@@ -7,14 +7,13 @@
 - Float a small rounded toolbar near the lower left. Keep the rest of the canvas clear for drawing and screenshots.
 - Support installation on a smartphone and offline use after installation. Keep drawing data on the device. No AI required.
 
-| Control | Tap | Drag upward | Long press |
-| --- | --- | --- | --- |
-| Current tool | Open the palette and tap a tool | Open the palette, highlight the tool under the finger and select on release. Release over empty space to keep the current tool. | Unspecified |
-| Undo | Undo the last edit, including erasing | Show “Clear canvas” at the trigger point. Release then to clear. | Clear the canvas |
+## Toolbar
 
-Show a small upward chevron above the current tool and above Undo when enabled. Disable Undo when there are no edits to undo.
-
-The clear gesture triggers after an 850 ms hold or a 64 CSS pixel upward drag. For a drag, clear only on release while “Clear canvas” is visible.
+- Show markers as colored discs, pens as colored dots in white discs with a `#DEDEDE` outline, and the eraser as an eraser icon.
+- Tap the current tool to expand the toolbar horizontally. Tap a tool to select it and collapse the toolbar.
+- Swipe horizontally anywhere on the toolbar to open the tools in their usual order. Four thin black corner brackets start around the current tool and follow the direction of the swipe. Select the bracketed tool on release. The brackets stop at the first and last tools.
+- Swipe vertically anywhere on the toolbar to replace it with the history timeline when edits exist. The timeline takes up at most half the visible viewport height. A black dash tracks the preview position. Drag up to preview earlier states and back down to restore edits before release. Release to keep the previewed state. The top has a red “Clear canvas” dot. The bottom has a black dot and reads “Go back to current” with the edit count. Cancelling the gesture preserves the original state.
+- Tap Undo to undo the last edit. Disable Undo when there are no edits.
 
 ## Offline operation
 
@@ -22,13 +21,17 @@ Serve only `public/` over HTTPS. Cache app assets only. Update the asset list an
 
 ## Drawing and undo history
 
+- Markers are 18 canvas units wide with 90% opacity. A single stroke has uniform opacity where it crosses itself. Separate strokes can build up ink.
 - Start with a blank canvas on reopening. Keep drawings in memory only.
 - Clearing the canvas permanently discards the drawing and undo history. Disable Undo immediately after clearing.
 - Erase only the portions of strokes touched by the eraser. Undo restores those portions.
 
 ## Ideas for later (unapproved)
 
-Consider a help hint or an inline drawing example, thickness and accent controls, more shortcuts, centering and fit-to-view, palette parallax, highlighter, text, sharing and larger screens. Longer-term ideas include haptics, paper patterns, file management, app and icon themes, and more inks.
+- Dark mode.
+- Accent color selection, ideally remembered on the device across sessions.
+
+Consider a help hint or an inline drawing example, thickness controls, more shortcuts, centering and fit-to-view, palette parallax, highlighter, text, sharing and larger screens. Longer-term ideas include haptics, paper patterns, file management, app and icon themes, and more inks.
 
 ## References
 

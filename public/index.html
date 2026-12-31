@@ -10,8 +10,16 @@
 <canvas aria-label="Sketchpad. Draw with one finger, pan and zoom with two."></canvas>
 <div id="dock">
   <div id="palette" class="panel" role="group" aria-label="Drawing tools" hidden></div>
-  <div id="clear" class="panel" hidden>Clear canvas</div>
-  <div class="panel">
+  <div id="carousel" class="panel" aria-hidden="true" hidden>
+    <div id="carousel-track"></div>
+  </div>
+  <div id="history" class="panel" aria-hidden="true" hidden>
+    <div id="history-track">
+      <span id="history-thumb"></span>
+      <span id="history-position"></span>
+    </div>
+  </div>
+  <div id="controls" class="panel">
     <button id="current" aria-controls="palette" aria-expanded="false"></button>
     <button id="undo" aria-label="Undo" disabled>
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">

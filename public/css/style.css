@@ -15,7 +15,9 @@ canvas {
   background: radial-gradient(circle, #cdd0d5 .9px, transparent 1.25px) 0 0 / 24px 24px white;
   cursor: crosshair;
 }
+.marker-preview { background: transparent; pointer-events: none; }
 #dock {
+  --tool-size: min(54px, 16vw);
   position: fixed;
   left: calc(18px + env(safe-area-inset-left));
   bottom: calc(20px + env(safe-area-inset-bottom));
@@ -33,38 +35,115 @@ canvas {
 button {
   position: relative;
   display: grid;
-  place-items: end center;
+  place-items: center;
   border: 0;
   border-radius: 16px;
   padding: 0;
-  width: min(54px, 16vw);
+  width: var(--tool-size);
   height: 54px;
   background: transparent;
   color: #232323;
   cursor: pointer;
   overflow: hidden;
 }
-button:disabled { color: #c6c8cc; cursor: default; }
-#current::before, #undo:enabled::before {
+button:disabled { color: #c6c8cc; pointer-events: none; }
+button:enabled:active { background: #f2f3f5; }
+
+.tool-icon { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; }
+.marker-icon { background: var(--ink); }
+.pen-icon { background: white; border: 1px solid #DEDEDE; }
+.pen-icon::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.eraser-icon {
+  width: 20px;
+  height: 15px;
+  border: 1px solid #ba7069;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #f69f96 65%, #f9e2df 65%);
+  transform: rotate(-35deg);
+}
+
+#carousel {
+  width: calc(var(--tool-size) * 5 + 12px);
+  height: 66px;
+  justify-content: center;
+  overflow: hidden;
+}
+#carousel-track { display: flex; }
+#carousel-track > span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 var(--tool-size);
+  width: var(--tool-size);
+}
+#carousel-track .candidate::before {
+  --corner: linear-gradient(black, black);
   content: "";
   position: absolute;
-  top: 6px;
-  width: 6px;
-  height: 6px;
-  border: solid #83868e;
-  border-width: 1.6px 1.6px 0 0;
-  transform: rotate(-45deg);
+  top: 50%;
+  left: 50%;
+  width: 34px;
+  height: 34px;
+  border: 1px solid black;
+  transform: translate(-50%, -50%);
+  mask: var(--corner) top left, var(--corner) top right,
+        var(--corner) bottom left, var(--corner) bottom right;
+  mask-size: 5px 5px;
+  mask-repeat: no-repeat;
 }
-#undo { padding-bottom: 8px; }
-#current, button:enabled:active, [aria-pressed=true] { background: #f2f3f5; }
-#palette, #clear { position: absolute; bottom: calc(100% + 12px); }
-#palette button { height: 62px; }
-#palette svg { height: 54px; }
-#palette .over { background: #e1e6ff; }
-#clear {
-  left: 12px;
+
+#history {
+  --history-inset: 16px;
+  width: 30px;
+  margin-left: 24px;
+  margin-bottom: calc(var(--history-start) - var(--history-inset) - 1px);
+  padding: var(--history-inset) 0;
+  justify-content: center;
+  pointer-events: none;
+}
+#history-track {
+  position: relative;
+  width: 2px;
+  height: var(--history-length);
+  max-height: calc(50vh - 2 * var(--history-inset) - 2px);
+  max-height: calc(50dvh - 2 * var(--history-inset) - 2px);
+  background: repeating-linear-gradient(to bottom, #83868e 0 2px, #d9dbe0 2px var(--tick-spacing));
+}
+#history-track::before, #history-track::after, #history-thumb {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+#history-track::before { top: 0; background: #c42436; }
+#history-track::after { top: 100%; background: black; }
+#history-thumb {
+  top: var(--position);
+  width: 12px;
+  height: 2px;
+  border-radius: 0;
+  background: black;
+  z-index: 1;
+}
+#history-track.at-current #history-thumb, #history-track.at-clear #history-thumb { visibility: hidden; }
+#history-position {
+  position: absolute;
+  top: var(--position);
+  left: 17px;
+  transform: translateY(-50%);
   white-space: nowrap;
-  color: #c32d24;
-  padding: 13px 18px;
-  font: 600 15px system-ui;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: #232323;
+  color: white;
+  font: 500 13px system-ui;
 }

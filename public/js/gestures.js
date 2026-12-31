@@ -1,5 +1,5 @@
-export const point = e => ({ x: e.clientX, y: e.clientY })
-export const distance = (a,b) => Math.hypot(a.x - b.x, a.y - b.y)
+const point = e => ({ x: e.clientX, y: e.clientY })
+const distance = (a,b) => Math.hypot(a.x - b.x, a.y - b.y)
 const midpoint = (a,b) => ({ x: (a.x+b.x)/2, y: (a.y+b.y)/2 })
 
 export function bindGestures(canvas, drawing, toolbar) {
