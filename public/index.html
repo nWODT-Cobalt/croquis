@@ -19,13 +19,13 @@
       <span id="history-position"></span>
     </div>
   </div>
+  <section id="settings" class="panel" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
+    <h2 id="settings-title">Settings</h2>
+    <button id="settings-close" aria-label="Close settings"></button>
+  </section>
   <div id="controls" class="panel">
     <button id="current" aria-controls="palette" aria-expanded="false"></button>
-    <button id="undo" aria-label="Undo" disabled>
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M8 4 3 9l5 5M4 9h10a6 6 0 0 1 0 12h-3"/>
-      </svg>
-    </button>
+    <button id="undo" aria-label="Undo" disabled></button>
   </div>
 </div>
 <script type="module" src="js/app.js"></script>

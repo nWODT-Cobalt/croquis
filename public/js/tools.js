@@ -1,15 +1,16 @@
-const marker = { width: 18, opacity: 0.9 }
+import { config } from './config.js'
+
+const { inks, brushes } = config
 
 export const tools = [
-  { name: 'Natural marker', color: '#232323', ...marker },
-  { name: 'Accent marker', color: '#0117E6', ...marker },
-  { name: 'Natural pen', color: '#232323', width: 2 },
-  { name: 'Accent pen', color: '#0117E6', width: 2 },
-  { name: 'Eraser', width: 26 }
+  { name: 'Natural marker', kind: 'marker', color: inks.natural, ...brushes.marker },
+  { name: 'Accent marker', kind: 'marker', color: inks.accent, ...brushes.marker },
+  { name: 'Natural pen', kind: 'pen', color: inks.natural, ...brushes.pen },
+  { name: 'Accent pen', kind: 'pen', color: inks.accent, ...brushes.pen },
+  { name: 'Eraser', kind: 'eraser', ...brushes.eraser }
 ]
 
-export function icon({ color, opacity }) {
-  if (!color) return '<span class="tool-icon eraser-icon" aria-hidden="true"></span>'
-  const kind = opacity ? 'marker' : 'pen'
+export function icon({ color, kind }) {
+  if (kind === 'eraser') return '<span class="tool-icon eraser-icon" aria-hidden="true"></span>'
   return `<span class="tool-icon ${kind}-icon" style="--ink:${color}" aria-hidden="true"></span>`
 }

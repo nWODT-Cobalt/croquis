@@ -11,8 +11,9 @@
 
 - Show markers as colored discs, pens as colored dots in white discs with a `#DEDEDE` outline, and the eraser as an eraser icon.
 - Tap the current tool to expand the toolbar horizontally. Tap a tool to select it and collapse the toolbar.
-- Swipe horizontally anywhere on the toolbar to open the tools in their usual order. Four thin black corner brackets start around the current tool and follow the direction of the swipe. Select the bracketed tool on release. The brackets stop at the first and last tools.
-- Swipe vertically anywhere on the toolbar to replace it with the history timeline when edits exist. The timeline takes up at most half the visible viewport height. A black dash tracks the preview position. Drag up to preview earlier states and back down to restore edits before release. Release to keep the previewed state. The top has a red “Clear canvas” dot. The bottom has a black dot and reads “Go back to current” with the edit count. Cancelling the gesture preserves the original state.
+- Swipe horizontally anywhere on the toolbar to expand it to about twice its usual height. Scroll a compact looping carousel above the thumb, with a full-height 1px grey divider on either side of Settings, the last item. Start with the current tool centered. Select the item aligned with the fixed black center line on release. Leave 5px between the tool preview and each of the two 8px line segments.
+- Open Settings from the gear in the tool picker or carousel. The toolbar morphs into a sheet two thirds of the viewport height, with matching left and right margins and the toolbar’s bottom offset. The sheet contains a title and close button.
+- Swipe vertically anywhere on the toolbar to replace it with the history timeline when edits exist. The timeline takes up at most half the visible viewport height. A black dash tracks the preview position. Drag up to preview earlier states and back down to restore edits before release. Release to keep the previewed state. The top has a `#FF2400` “Clear canvas” dot. The bottom has a black dot and reads “Go back to current” with the edit count. Cancelling the gesture preserves the original state.
 - Tap Undo to undo the last edit. Disable Undo when there are no edits.
 
 ## Offline operation
@@ -28,10 +29,21 @@ Serve only `public/` over HTTPS. Cache app assets only. Update the asset list an
 
 ## Ideas for later (unapproved)
 
-- Dark mode.
-- Accent color selection, ideally remembered on the device across sessions.
-
-Consider a help hint or an inline drawing example, thickness controls, more shortcuts, centering and fit-to-view, palette parallax, highlighter, text, sharing and larger screens. Longer-term ideas include haptics, paper patterns, file management, app and icon themes, and more inks.
+- Dark mode
+- Accent color selection, ideally remembered on the device across sessions / more inks
+- Mouse cursor previews on the canvas: a large circle for the marker, a small circle for the pen, and an outlined circle for the eraser
+- Help hint or an inline drawing example
+- Thickness controls, more shortcuts
+- Centering and fit-to-view
+- Palette parallax
+- Highlighter
+- Sharing
+- Larger screens
+- Haptics
+- Paper patterns
+- File management
+- App and icon themes
+- Accessibility / tooltips
 
 ## References
 

@@ -1,6 +1,12 @@
 import { createDrawing } from './canvas.js'
 import { bindGestures } from './gestures.js'
 import { createToolbar } from './toolbar.js'
+import { config } from './config.js'
+
+const { penOutlineColor, carouselDividerColor, clearDotColor } = config.toolbar
+document.documentElement.style.setProperty('--pen-outline', penOutlineColor)
+document.documentElement.style.setProperty('--carousel-divider', carouselDividerColor)
+document.documentElement.style.setProperty('--clear-dot', clearDotColor)
 
 const canvas = document.querySelector('canvas')
 const keepPreviewDrawing = ['localhost', '127.0.0.1'].includes(location.hostname) && location.hash === '#preview'

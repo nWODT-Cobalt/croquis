@@ -18,8 +18,10 @@ canvas {
 .marker-preview { background: transparent; pointer-events: none; }
 #dock {
   --tool-size: min(54px, 16vw);
+  --dock-left: calc(18px + env(safe-area-inset-left));
+  --dock-right: calc(18px + env(safe-area-inset-right));
   position: fixed;
-  left: calc(18px + env(safe-area-inset-left));
+  left: var(--dock-left);
   bottom: calc(20px + env(safe-area-inset-bottom));
 }
 .panel {
@@ -46,12 +48,12 @@ button {
   cursor: pointer;
   overflow: hidden;
 }
-button:disabled { color: #c6c8cc; pointer-events: none; }
+button:disabled { opacity: .27; pointer-events: none; }
 button:enabled:active { background: #f2f3f5; }
 
 .tool-icon { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; }
 .marker-icon { background: var(--ink); }
-.pen-icon { background: white; border: 1px solid #DEDEDE; }
+.pen-icon { background: white; border: 1px solid var(--pen-outline); }
 .pen-icon::after {
   content: "";
   width: 7px;
@@ -67,36 +69,85 @@ button:enabled:active { background: #f2f3f5; }
   background: linear-gradient(90deg, #f69f96 65%, #f9e2df 65%);
   transform: rotate(-35deg);
 }
+#palette button {
+  width: min(var(--tool-size), calc((100vw - var(--dock-left) - var(--dock-right) - 12px) / 6));
+}
+.settings-choice::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  height: 24px;
+  border-left: 1px solid var(--carousel-divider);
+}
 
 #carousel {
-  width: calc(var(--tool-size) * 5 + 12px);
-  height: 66px;
+  --carousel-slot: calc((var(--tool-size) + 24px) / 2);
+  --carousel-height: 132px;
+  --carousel-top-padding: 5px;
+  --carousel-row-height: 54px;
+  --selection-center: calc(var(--carousel-top-padding) + var(--carousel-row-height) / 2);
+  --selection-clearance: calc(24px / 2 + 5px);
+  --selection-line-height: 8px;
+  position: relative;
+  width: calc(var(--carousel-slot) * 6 + 6px);
+  height: var(--carousel-height);
+  padding: var(--carousel-top-padding) 2px;
+  align-items: flex-start;
   justify-content: center;
   overflow: hidden;
 }
-#carousel-track { display: flex; }
+#carousel-track { position: relative; }
 #carousel-track > span {
-  position: relative;
+  position: absolute;
+  top: 0;
   display: grid;
   place-items: center;
-  flex: 0 0 var(--tool-size);
-  width: var(--tool-size);
+  width: var(--carousel-slot);
+  height: var(--carousel-row-height);
+  transform: translateX(-50%);
 }
-#carousel-track .candidate::before {
-  --corner: linear-gradient(black, black);
+#carousel-track .has-divider::after {
   content: "";
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 34px;
-  height: 34px;
-  border: 1px solid black;
-  transform: translate(-50%, -50%);
-  mask: var(--corner) top left, var(--corner) top right,
-        var(--corner) bottom left, var(--corner) bottom right;
-  mask-size: 5px 5px;
-  mask-repeat: no-repeat;
+  left: calc(100% + var(--wrap-space) / 2);
+  top: calc(-1 * var(--carousel-top-padding));
+  width: 1px;
+  height: calc(var(--carousel-height) - 2px);
+  background: var(--carousel-divider);
+  transform: translateX(-50%);
 }
+
+#settings {
+  width: calc(100vw - var(--dock-left) - var(--dock-right));
+  height: calc(200vh / 3);
+  height: calc(200dvh / 3);
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 14px;
+  transform-origin: left bottom;
+  font-family: system-ui;
+}
+#settings-title { margin: 9px 0 0 7px; font-size: 20px; }
+#settings-close {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #f2f3f5;
+}
+#carousel::before, #carousel::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 2px;
+  height: var(--selection-line-height);
+  background: black;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+#carousel::before {
+  top: calc(var(--selection-center) - var(--selection-clearance) - var(--selection-line-height));
+}
+#carousel::after { top: calc(var(--selection-center) + var(--selection-clearance)); }
 
 #history {
   --history-inset: 16px;
@@ -124,7 +175,7 @@ button:enabled:active { background: #f2f3f5; }
   border-radius: 50%;
   transform: translate(-50%, -50%);
 }
-#history-track::before { top: 0; background: #c42436; }
+#history-track::before { top: 0; background: var(--clear-dot); }
 #history-track::after { top: 100%; background: black; }
 #history-thumb {
   top: var(--position);

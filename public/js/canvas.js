@@ -58,7 +58,7 @@ export function createDrawing(canvas, onHistoryChange, { keepPreviewDrawing, pre
     const path = new Path2D()
     path.moveTo(p.x,p.y)
     path.lineTo(p.x+.001,p.y)
-    const target = tool.opacity ? previewCtx : ctx
+    const target = (tool.opacity ?? 1) < 1 ? previewCtx : ctx
     if (target === previewCtx) {
       clearSurface(previewCtx)
       preview.style.opacity = tool.opacity
