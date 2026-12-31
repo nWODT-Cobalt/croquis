@@ -5,6 +5,7 @@
 - Fill the screen with a white dotted canvas. Drag to draw. Pan and zoom with photo-like gestures. Keep the drawing intact when switching between portrait and landscape.
 - Aim for the natural feel of [PencilKit](https://developer.apple.com/documentation/pencilkit/drawing-with-pencilkit) or [Excalidraw](https://excalidraw.com/). Offer marker and pen in Natural (`#232323`) and Accent (`#0117E6`), plus an eraser. Start with the Natural marker.
 - Float a small rounded toolbar near the lower left. Keep the rest of the canvas clear for drawing and screenshots.
+- Animate a separate glass Locate control in at the bottom right when panning or zooming leaves the drawing entirely out of view. Align it with the bottom of the main toolbar. Tap it to fit the full sketch above the toolbar without changing drawing history.
 - Support installation on a smartphone and offline use after installation. Keep drawing data on the device. No AI required.
 
 ## Toolbar
@@ -32,19 +33,18 @@ Serve only `public/` over HTTPS. Cache app assets only. Update the asset list an
 
 ## Ideas for later (unapproved)
 
-- Dark mode
-- Accent color selection, ideally remembered on the device across sessions / more inks
-- Mouse cursor previews on the canvas: a large circle for the marker, a small circle for the pen, and an outlined circle for the eraser
-- Help hint or an inline drawing example
-- Thickness controls, more shortcuts
-- Centering and fit-to-view
-- Palette parallax
-- Highlighter
-- Sharing
-- Larger screens
 - Haptics
-- Paper patterns
+
+
+- Accent color selection, paper selection, remembered on the device across sessions
+- Help hint
+
+- Dark mode
+- Mouse cursor previews on the canvas: a large circle for the marker, a small circle for the pen, and an outlined circle for the eraser
+- Palette parallax
+- Sharing
 - File management
+- Larger screens
 - App and icon themes
 - Accessibility / tooltips
 

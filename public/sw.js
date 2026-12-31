@@ -1,4 +1,4 @@
-const cacheName = 'croquis-v23'
+const cacheName = 'croquis-v26'
 const files = [
   './', './index.html', './manifest.webmanifest', './css/style.css',
   './icons/icon-192.png', './icons/icon-512.png', './icons/LICENSE.lucide.txt',

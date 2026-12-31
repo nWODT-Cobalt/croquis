@@ -3,12 +3,21 @@ import { bindGestures } from './gestures.js'
 import { createToolbar } from './toolbar.js'
 import { config } from './config.js'
 
-const { penOutlineColor, carouselDividerColor, clearDotColor, glassOpacity, settingsGlassOpacity } = config.toolbar
-document.documentElement.style.setProperty('--pen-outline', penOutlineColor)
-document.documentElement.style.setProperty('--carousel-divider', carouselDividerColor)
-document.documentElement.style.setProperty('--clear-dot', clearDotColor)
-document.documentElement.style.setProperty('--toolbar-glass-opacity', glassOpacity)
-document.documentElement.style.setProperty('--settings-glass-opacity', settingsGlassOpacity)
+const root = document.documentElement
+const { penOutlineColor, carouselDividerColor, clearDotColor } = config.toolbar
+root.style.setProperty('--pen-outline', penOutlineColor)
+root.style.setProperty('--carousel-divider', carouselDividerColor)
+root.style.setProperty('--clear-dot', clearDotColor)
+
+const glass = config.glass
+root.style.setProperty('--glass-filter', `blur(${glass.blurPx}px) saturate(${glass.saturationPercent}%)`)
+root.style.setProperty('--glass-toolbar-tint', glass.toolbarTint)
+root.style.setProperty('--glass-settings-tint', glass.settingsTint)
+root.style.setProperty('--glass-rim', glass.rimColor)
+root.style.setProperty('--glass-shadows', [
+  glass.rimHighlight, glass.rimShade, glass.ambientShadow, glass.contactShadow
+].join(', '))
+root.classList.toggle('glass-enabled', glass.enabled)
 
 const canvas = document.querySelector('canvas')
 const keepPreviewDrawing = ['localhost', '127.0.0.1'].includes(location.hostname) && location.hash === '#preview'
@@ -23,7 +32,8 @@ if (keepPreviewDrawing) {
 }
 
 const drawing = createDrawing(canvas, length => toolbar.setHistoryLength(length), {
-  keepPreviewDrawing, previewState
+  keepPreviewDrawing, previewState,
+  onLocateChange: available => toolbar.setLocateAvailable(available)
 })
 const toolbar = createToolbar(drawing, () => drawingActive())
 const drawingActive = bindGestures(canvas, drawing, toolbar)

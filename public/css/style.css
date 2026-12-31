@@ -20,9 +20,10 @@ canvas {
   --tool-size: min(54px, 16vw);
   --dock-left: calc(18px + env(safe-area-inset-left));
   --dock-right: calc(18px + env(safe-area-inset-right));
+  --dock-bottom: calc(20px + env(safe-area-inset-bottom));
   position: fixed;
   left: var(--dock-left);
-  bottom: calc(20px + env(safe-area-inset-bottom));
+  bottom: var(--dock-bottom);
 }
 .panel {
   display: flex;
@@ -49,23 +50,19 @@ canvas {
   pointer-events: none;
 }
 @supports ((backdrop-filter: blur(14px)) or (-webkit-backdrop-filter: blur(14px))) {
-  .glass-panel {
-    background: rgb(255 255 255 / var(--toolbar-glass-opacity, .62));
-    border-color: #fff9;
-    box-shadow:
-      inset 0 1px 1px #fffffff0,
-      inset 0 -1px 1px #17233a12,
-      0 5px 20px #17233a1c,
-      0 1px 4px #17233a12;
-    -webkit-backdrop-filter: blur(14px) saturate(125%);
-    backdrop-filter: blur(14px) saturate(125%);
+  .glass-enabled .glass-panel {
+    background: var(--glass-toolbar-tint);
+    border-color: var(--glass-rim);
+    box-shadow: var(--glass-shadows);
+    -webkit-backdrop-filter: var(--glass-filter);
+    backdrop-filter: var(--glass-filter);
   }
-  #settings.glass-panel {
-    background: rgb(255 255 255 / var(--settings-glass-opacity, .9));
+  .glass-enabled #settings {
+    background: var(--glass-settings-tint);
   }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .glass-panel, #settings.glass-panel {
+  .glass-enabled .glass-panel, .glass-enabled #settings {
     background: white;
     border-color: #0001;
     -webkit-backdrop-filter: none;
@@ -100,8 +97,30 @@ button:enabled:active { background: #f2f3f5; }
 #controls:has(#undo:enabled) { grid-template-columns: var(--tool-size) var(--tool-size); }
 #undo { transition: opacity 160ms ease-out; }
 #undo:disabled { opacity: 0; }
+#locate-panel {
+  position: fixed;
+  right: var(--dock-right);
+  bottom: var(--dock-bottom);
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(.72);
+  transform-origin: right bottom;
+  pointer-events: none;
+  transition:
+    transform 240ms cubic-bezier(.2, .8, .25, 1),
+    opacity 180ms ease-out,
+    visibility 0s 240ms;
+}
+#dock:not(:has(.closing-panel)) #controls:not([hidden]) + #locate-panel.is-available {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+  pointer-events: auto;
+  transition-delay: 0s;
+  transition-timing-function: cubic-bezier(.2, .8, .25, 1.18), ease-out, linear;
+}
 @media (prefers-reduced-motion: reduce) {
-  #controls, #undo { transition: none; }
+  #controls, #undo, #locate-panel { transition: none; }
 }
 
 .tool-icon { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; }

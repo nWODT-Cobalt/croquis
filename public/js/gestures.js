@@ -42,7 +42,10 @@ export function bindGestures(canvas, drawing, toolbar) {
     if (!fingers.delete(e.pointerId)) return
     if (!gesture) drawing.end(e.type === 'pointerup' ? position(e) : null)
     if (fingers.size >= 2) anchor()
-    if (!fingers.size) gesture = null
+    if (!fingers.size && gesture) {
+      gesture = null
+      drawing.checkLocation()
+    }
   }
   canvas.onpointerup = canvas.onpointercancel = canvas.onlostpointercapture = endPointer
 

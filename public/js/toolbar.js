@@ -16,6 +16,8 @@ export function createToolbar(drawing, drawingActive) {
   const controls = document.querySelector('#controls')
   const current = document.querySelector('#current')
   const undo = document.querySelector('#undo')
+  const locatePanel = document.querySelector('#locate-panel')
+  const locateButton = document.querySelector('#locate')
   const palette = document.querySelector('#palette')
   const carousel = document.querySelector('#carousel')
   const carouselTrack = document.querySelector('#carousel-track')
@@ -25,6 +27,7 @@ export function createToolbar(drawing, drawingActive) {
   const settings = document.querySelector('#settings')
   const closeSettingsButton = document.querySelector('#settings-close')
   undo.innerHTML = lucideIcon('undo')
+  locateButton.innerHTML = lucideIcon('locate')
   closeSettingsButton.innerHTML = lucideIcon('close')
   let selected = 0
   let historyLength = 0
@@ -33,6 +36,13 @@ export function createToolbar(drawing, drawingActive) {
   const panelMotions = new WeakMap()
   let returningPanel
   let closingPanel
+
+  locateButton.onclick = () => {
+    if (!gesture && !closingPanel && !controls.hidden && !drawingActive()) {
+      drawing.locate(controls.getBoundingClientRect().top)
+      current.focus()
+    }
+  }
 
   function morph(panel, from, duration) {
     returningPanel?.remove()
@@ -269,6 +279,7 @@ export function createToolbar(drawing, drawingActive) {
 
   dock.onpointerdown = event => {
     if (event.button !== 0 || gesture || closingPanel || drawingActive() || !settings.hidden) return
+    if (event.target.closest('#locate')) return
     dock.setPointerCapture(event.pointerId)
     gesture = {
       id: event.pointerId,
@@ -318,6 +329,10 @@ export function createToolbar(drawing, drawingActive) {
   return {
     busy: () => Boolean(gesture || closingPanel) || !settings.hidden,
     selected: () => tools[selected],
+    setLocateAvailable(available) {
+      locatePanel.inert = !available
+      locatePanel.classList.toggle('is-available', available)
+    },
     setHistoryLength(length) {
       historyLength = length
       undo.disabled = length === 0

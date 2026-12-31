@@ -16,7 +16,28 @@ export const config = {
   icons: {
     settings: { color: '#232323', strokeWidth: 2 },
     undo: { color: '#232323', strokeWidth: 2 },
-    close: { color: '#232323', strokeWidth: 2 }
+    close: { color: '#232323', strokeWidth: 2 },
+    locate: { color: '#232323', strokeWidth: 2 }
+  },
+
+  glass: {
+    // Turn off the glass effect to use solid panels.
+    enabled: true,
+
+    // Backdrop blur in CSS pixels and saturation as a percentage. 100 is unchanged.
+    blurPx: 14,
+    saturationPercent: 125,
+
+    // CSS colors with alpha. The Settings sheet uses the more opaque tint.
+    toolbarTint: 'rgb(255 255 255 / 75%)',
+    settingsTint: 'rgb(255 255 255 / 95%)',
+    rimColor: '#fff9',
+
+    // CSS box-shadow values. Keep "inset" on the two inner rim shadows.
+    rimHighlight: 'inset 0 1px 1px #fffffff0',
+    rimShade: 'inset 0 -1px 1px #17233a12',
+    ambientShadow: '0 5px 20px #17233a1c',
+    contactShadow: '0 1px 4px #17233a12'
   },
 
   // CSS colors for the pen outline, carousel divider, and timeline clear dot.
@@ -24,10 +45,6 @@ export const config = {
     penOutlineColor: '#DEDEDE',
     carouselDividerColor: '#DEDEDE',
     clearDotColor: '#FF2400',
-
-    // White tint opacity for the translucent toolbar and the Settings sheet, from 0 to 1.
-    glassOpacity: 0.62,
-    settingsGlassOpacity: 0.9,
 
     // Spring durations in milliseconds. Bounce and press scale are ratios.
     panelMorphDuration: 280,
