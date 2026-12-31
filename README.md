@@ -4,10 +4,10 @@ A mininal, offline, private sketchpad for your phone.
 
 ## Installation
 
-Open Croquis in your browser while connected to the internet.
+Open [Croquis](https://nwodt-cobalt.github.io/croquis/) on your phone while connected to the internet.
 
-- **iPhone**: in Safari, tap `Share → Add to Home Screen`, turn on `Open as Web App`, then tap `Add`
-- **Android**: in Chrome, open the `⋮` menu, choose `Add to Home screen` and follow the installation prompts.
+- **iPhone**: in Safari, tap `Share → Add to Home Screen`, turn on `Open as Web App` if offered, then tap `Add`.
+- **Android**: in Chrome, open the `⋮` menu, tap `Install and create shortcut` or `Add to Home screen`, then choose `Install`.
 
 Launch Croquis from your home screen once while online. After that, you can sketch offline.
 
@@ -50,6 +50,8 @@ croquis/
 ```
 
 Edit [`public/js/config.js`](public/js/config.js) to tweak inks, brush widths, toolbar styling, Lucide icons, and spring animations. Each group includes a comment with the accepted values. Reload to try changes. For offline installs, bump the cache version in `public/sw.js`.
+
+GitHub Pages publishes `public/` from `main` using [the Pages workflow](.github/workflows/pages.yml). In repository **Settings → Pages**, set the source to **GitHub Actions**.
 
 The `glass` group controls the effect on the toolbar and sheets. Adjust the blur, saturation, toolbar and Settings tints, rim, or shadows. Set `enabled` to `false` for solid panels.
 

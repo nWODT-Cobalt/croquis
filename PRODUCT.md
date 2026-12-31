@@ -22,7 +22,7 @@
 
 ## Offline operation
 
-Serve only `public/` over HTTPS. Cache app assets only. Update the asset list and bump the cache version in `public/sw.js` when changing cached files.
+Publish only `public/` from `main` over HTTPS on GitHub Pages. Cache app assets only. Update the asset list and bump the cache version in `public/sw.js` when changing cached files.
 
 ## Drawing and undo history
 
