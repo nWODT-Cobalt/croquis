@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#ffffff">
+<title>Croquis</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+<canvas aria-label="Sketchpad. Draw with one finger, pan and zoom with two."></canvas>
+<div id="dock">
+  <div id="palette" class="panel" role="group" aria-label="Drawing tools" hidden></div>
+  <div id="clear" class="panel" hidden>Clear canvas</div>
+  <div class="panel">
+    <button id="current" aria-controls="palette" aria-expanded="false"></button>
+    <button id="undo" aria-label="Undo" disabled>
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 4 3 9l5 5M4 9h10a6 6 0 0 1 0 12h-3"/>
+      </svg>
+    </button>
+  </div>
+</div>
+<script type="module" src="js/app.js"></script>
+</html>

@@ -1,39 +1,44 @@
 # Croquis
 
-A private, offline sketchpad for quick napkin drawings on a phone. Open it, draw with a finger, and take a screenshot to keep the result. There’s one current canvas, with no files or document picker.
+A mininal, offline, private sketchpad for your phone.
 
-**Status** — Product brief for review. Implementation hasn’t started.
+## Installation
 
-## First version
+Open Croquis in your browser while connected to the internet.
 
-- Fill the screen with a white dotted canvas. Drag to draw. Pan and zoom with photo-like gestures. Keep the drawing intact when switching between portrait and landscape.
-- Aim for the natural feel of [PencilKit](https://developer.apple.com/documentation/pencilkit/drawing-with-pencilkit) or [Excalidraw](https://excalidraw.com/). Offer marker and pen in Natural (`#232323`) and Accent (`#0117E6`), plus an eraser. Start with the Natural marker.
-- Float a small rounded toolbar near the lower left. Keep the rest of the canvas clear for drawing and screenshots.
-- Support installation on a smartphone and offline use after installation. Keep drawing data on the device. No AI required.
+- **iPhone**: in Safari, tap `Share → Add to Home Screen`, turn on `Open as Web App`, then tap `Add`
+- **Android**: in Chrome, open the `⋮` menu, choose `Add to Home screen` and follow the installation prompts.
 
-| Control | Tap | Drag upward | Long press |
-| --- | --- | --- | --- |
-| Current tool | Open the palette and tap a tool | Open the palette, highlight the tool under the finger and select on release. Release over empty space to keep the current tool. | Unspecified |
-| Undo | Undo the last edit, including erasing | Show “Clear canvas” at the trigger point. Release then to clear. | Clear the canvas |
+Launch Croquis from your home screen once while online. After that, you can sketch offline.
 
-Show a small upward chevron above the current tool and above Undo when enabled. Disable Undo when there are no edits to undo.
+## Sketching
 
-## Proposed build order
+- **Switch tools** by tapping the current tool, then tapping a new one. For a shortcut, drag up from the current tool and release over your choice.
+- **Move around** with two fingers. Drag to pan or pinch to zoom. Rotate your phone to switch between portrait and landscape.
+- **Erase** just the parts you touch. Tap **Undo** to reverse your last stroke or restore what you erased.
+- **Start over** by holding **Undo** or dragging up from it.
+- **Save a sketch** by taking a screenshot.  Drawings stay in memory on your device. Reloading the app starts a blank canvas.
 
-1. **Drawing feel.** Start with static HTML, CSS and JavaScript. Use Pointer Events and Canvas 2D. Store strokes in canvas coordinates so resizing and zooming can redraw them. Try smooth, round strokes first. Verify that adding a second finger to pan or pinch leaves no stray marks.
-2. **Editing.** Add the toolbar, five tools and gesture feedback. Replay edits for undo. Check that releasing outside the palette preserves the tool and a short upward drag on Undo cannot clear the canvas.
-3. **Offline use.** Add a web app manifest, icons and a service worker to cache the app over HTTPS. Include brief installation and gesture instructions. Verify an offline relaunch from the home screen on a phone.
 
-No backend, framework or build step proposed.
 
-## Drawing and undo history
+## Repo structure
 
-- Start with a blank canvas on reopening. Keep drawings in memory only.
-- Clearing the canvas permanently discards the drawing and undo history. Disable Undo immediately after clearing.
-- Erase only the portions of strokes touched by the eraser. Undo restores those portions.
-
-## Ideas for later
-
-Consider a help hint or an inline drawing example, thickness and accent controls, more shortcuts, centering and fit-to-view, palette parallax, highlighter, text, sharing and larger screens. Longer-term ideas include haptics, paper patterns, file management, app and icon themes, and more inks.
-
-Other references include [Introducing PencilKit](https://wwdcnotes.com/documentation/wwdcnotes/wwdc19-221-introducing-pencilkit/), [Freeform](https://apps.apple.com/us/app/freeform/id6443742539), [Draft](https://signalvnoise.com/posts/2420-launch-draft-for-ipad), [Mixbox](https://scrtwpns.com/mixbox/) and [haptics](https://haptics.lochie.me/).
+```text
+croquis/
+├── public/                 Web app
+│   ├── index.html          Canvas and toolbar
+│   ├── manifest.webmanifest
+│   ├── sw.js               Offline cache
+│   ├── css/
+│   │   └── style.css       Layout and appearance
+│   ├── icons/              Home Screen icons
+│   └── js/
+│       ├── app.js          App initialization
+│       ├── canvas.js       Rendering and undo history
+│       ├── gestures.js     Drawing, panning and zooming
+│       ├── toolbar.js      Palette and undo controls
+│       └── tools.js        Brushes, colors and tool icons
+├── AGENTS.md
+├── PRODUCT.md				Product requirements and ideas
+└── README.md				This file
+```
