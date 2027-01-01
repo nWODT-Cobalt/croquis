@@ -1,10 +1,11 @@
 import { drawingTools, icon } from './tools.js'
 import { config } from './config.js'
 import { lucideIcon } from './icons.js'
+import { historyMessage, message, setMessage } from './i18n.js'
 import { animate, spring } from '../vendor/motion.js'
 
 const settingsEntry = {
-  name: 'Settings',
+  label: 'settings',
   action: true,
   markup: lucideIcon('settings')
 }
@@ -134,7 +135,7 @@ export function createToolbar(drawing, drawingActive) {
 
   const choices = entries.map((entry, index) => {
     const button = document.createElement('button')
-    button.ariaLabel = entry.name
+    button.dataset.label = entry.label
     button.innerHTML = entryIcon(entry)
     if (entry.action) {
       button.className = 'settings-choice'
@@ -170,7 +171,7 @@ export function createToolbar(drawing, drawingActive) {
     }
     selected = index
     current.innerHTML = icon(tools[index])
-    current.ariaLabel = tools[index].name + ', choose tool'
+    translateCurrentTool()
     choices.slice(0, settingsIndex).forEach((button, i) => button.ariaPressed = i === index)
     if (!carousel.hidden) {
       closeIntoToolbar(carousel, config.toolbar.panelMorphDuration, focus)
@@ -183,10 +184,14 @@ export function createToolbar(drawing, drawingActive) {
   }
   select(selected)
 
+  function translateCurrentTool() {
+    current.ariaLabel = message('chooseTool', { tool: message(tools[selected].label) })
+  }
+
   function showGuide(open) {
     settingsHome.hidden = open
     guide.hidden = !open
-    settingsTitle.textContent = open ? 'User guide' : 'Croquis'
+    setMessage(settingsTitle, open ? 'guideTitle' : undefined, 'Croquis')
   }
 
   function backFromGuide() {
@@ -255,10 +260,7 @@ export function createToolbar(drawing, drawingActive) {
     historyTrack.style.setProperty('--position', position + 'px')
     historyTrack.classList.toggle('at-clear', remaining === 0)
     historyTrack.classList.toggle('at-current', progress === 0)
-    const count = `${remaining}/${historyLength} edits`
-    if (remaining === 0) historyPosition.textContent = 'Clear canvas'
-    else if (remaining === historyLength) historyPosition.textContent = `Go back to current — ${count}`
-    else historyPosition.textContent = count
+    historyPosition.textContent = historyMessage(remaining, historyLength)
     drawing.previewHistory(remaining)
   }
 
@@ -359,6 +361,12 @@ export function createToolbar(drawing, drawingActive) {
   return {
     busy: () => Boolean(gesture || closingPanel) || !settings.hidden,
     selected: () => tools[selected],
+    translate() {
+      translateCurrentTool()
+      if (gesture?.remaining !== undefined) {
+        historyPosition.textContent = historyMessage(gesture.remaining, historyLength)
+      }
+    },
     setAccent(color) {
       tools = drawingTools(color)
       entries.splice(0, settingsIndex, ...tools)

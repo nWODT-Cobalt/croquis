@@ -1,4 +1,5 @@
 import { lucideIcon } from './icons.js'
+import { setMessage } from './i18n.js'
 
 export function setupInstallBanner() {
   const appMode = matchMedia('(display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui), (display-mode: window-controls-overlay)')
@@ -19,9 +20,7 @@ export function setupInstallBanner() {
 
   const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
-  help.textContent = ios
-    ? 'In Safari, tap Share, then Add to Home Screen. Turn on Open as Web App if shown, then tap Add.'
-    : 'In your browser’s menu, choose Install Croquis or Add to Home Screen.'
+  setMessage(help, ios ? 'installIos' : 'installBrowser')
 
   window.addEventListener('beforeinstallprompt', event => {
     if (banner.hidden) return

@@ -4,7 +4,9 @@ import { createToolbar } from './toolbar.js'
 import { config } from './config.js'
 import { setupInstallBanner } from './install.js'
 import { setupSettings } from './settings.js'
+import { translatePage, updateLanguage } from './i18n.js'
 
+updateLanguage()
 const root = document.documentElement
 const { penOutlineColor, carouselDividerColor, clearDotColor } = config.toolbar
 root.style.setProperty('--pen-outline', penOutlineColor)
@@ -56,4 +58,10 @@ setupSettings(canvas, color => {
   drawing.setAccent(color)
 })
 setupInstallBanner()
+translatePage()
+window.addEventListener('languagechange', () => {
+  if (!updateLanguage()) return
+  translatePage()
+  toolbar.translate()
+})
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js')

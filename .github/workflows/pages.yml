@@ -42,12 +42,12 @@ jobs:
 
           index = Path("public/index.html")
           html = index.read_text(encoding="utf-8")
-          build_label = '<span id="build-info">Local preview</span>'
+          build_label = '<span id="build-info" data-message="localPreview"></span>'
           if html.count(build_label) != 1:
               raise ValueError("Expected exactly one local build label")
           build_details = (
               f'<span id="build-info">#{run_number} <span aria-hidden="true">•</span> '
-              f'Updated <time datetime="{today.isoformat()}">{date_label}</time></span>'
+              f'<span data-message="buildUpdated">Updated</span> <time datetime="{today.isoformat()}">{date_label}</time></span>'
           )
 
           worker = Path("public/sw.js")

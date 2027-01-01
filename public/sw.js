@@ -1,9 +1,10 @@
-const cacheName = 'croquis-v46'
+const cacheName = 'croquis-v48'
 const files = [
   './', './index.html', './manifest.webmanifest', './css/style.css',
   './icons/icon-192.png', './icons/icon-512.png', './icons/LICENSE.lucide.txt',
   './js/app.js', './js/canvas.js', './js/config.js', './js/gestures.js', './js/icons.js', './js/install.js',
-  './js/settings.js', './js/toolbar.js', './js/tools.js',
+  './js/settings.js', './js/toolbar.js', './js/tools.js', './js/i18n.js',
+  './js/locales/en.js', './js/locales/fr.js',
   './vendor/motion.js', './vendor/LICENSE.motion.txt'
 ]
 

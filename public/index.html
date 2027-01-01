@@ -7,16 +7,14 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="css/style.css">
-<canvas aria-label="Sketchpad. Draw with one finger, pan and zoom with two."></canvas>
-<aside id="install-banner" class="panel glass-panel" aria-label="Install Croquis" hidden>
-  <button id="install-action" type="button" aria-controls="install-help" aria-expanded="false">
-    Tap banner to install on your device.
-  </button>
-  <button id="install-dismiss" type="button" aria-label="Dismiss install banner"></button>
+<canvas data-label="sketchpad"></canvas>
+<aside id="install-banner" class="panel glass-panel" data-label="installTitle" hidden>
+  <button id="install-action" type="button" aria-controls="install-help" aria-expanded="false" data-message="installAction"></button>
+  <button id="install-dismiss" type="button" data-label="installDismiss"></button>
   <p id="install-help" aria-live="polite" hidden></p>
 </aside>
 <div id="dock">
-  <div id="palette" class="panel glass-panel" role="group" aria-label="Drawing tools" hidden></div>
+  <div id="palette" class="panel glass-panel" role="group" data-label="drawingTools" hidden></div>
   <div id="carousel" class="panel glass-panel" aria-hidden="true" hidden>
     <div id="carousel-track"></div>
     <div id="carousel-selection"></div>
@@ -30,64 +28,64 @@
   <section id="settings" class="panel glass-panel" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
     <header class="settings-header">
       <h2 id="settings-title" tabindex="-1">Croquis</h2>
-      <button id="settings-close" class="panel glass-panel" aria-label="Close settings"></button>
+      <button id="settings-close" class="panel glass-panel" data-label="settingsClose"></button>
     </header>
     <div id="settings-home" class="settings-content">
       <section aria-labelledby="about-title">
-        <h3 class="settings-section-title" id="about-title">About</h3>
+        <h3 class="settings-section-title" id="about-title" data-message="about"></h3>
         <div class="settings-group">
           <button id="guide-open" class="settings-row" type="button" aria-controls="settings-guide">
-            <span class="settings-row-label"><span data-sheet-icon="guide"></span>User guide</span>
+            <span class="settings-row-label"><span data-sheet-icon="guide"></span><span data-message="guideTitle"></span></span>
           </button>
           <div>
             <button id="share-app" class="settings-row" type="button">
-              <span class="settings-row-label"><span data-sheet-icon="share"></span>Share app</span>
+              <span class="settings-row-label"><span data-sheet-icon="share"></span><span data-message="shareApp"></span></span>
             </button>
             <p id="share-status" role="status"></p>
           </div>
           <a id="github-row" class="settings-row" href="https://github.com/nWODT-Cobalt/croquis" target="_blank" rel="noopener noreferrer">
             <span class="settings-row-label"><span data-sheet-icon="build"></span>GitHub</span>
-            <span id="build-info">Local preview</span>
+            <span id="build-info" data-message="localPreview"></span>
           </a>
         </div>
       </section>
       <section aria-labelledby="preferences-title">
-        <h3 class="settings-section-title" id="preferences-title">Preferences</h3>
+        <h3 class="settings-section-title" id="preferences-title" data-message="preferences"></h3>
         <div class="settings-group preferences-group">
           <div class="preference-row">
-            <span id="accent-label">Accent color</span>
+            <span id="accent-label" data-message="accentColor"></span>
             <div class="settings-samples" id="accent-samples" role="radiogroup" aria-labelledby="accent-label"></div>
           </div>
           <div class="preference-row">
-            <span id="paper-label">Paper pattern</span>
+            <span id="paper-label" data-message="paperPattern"></span>
             <div class="settings-samples" id="paper-samples" role="radiogroup" aria-labelledby="paper-label">
               <label>
-                <input type="radio" name="paper" value="dots" aria-label="Dot grid" autocomplete="off" checked>
+                <input type="radio" name="paper" value="dots" data-label="dots" autocomplete="off" checked>
                 <span class="paper-sample" data-paper="dots"></span>
               </label>
               <label>
-                <input type="radio" name="paper" value="lines" aria-label="Horizontal lines" autocomplete="off">
+                <input type="radio" name="paper" value="lines" data-label="lines" autocomplete="off">
                 <span class="paper-sample" data-paper="lines"></span>
               </label>
               <label>
-                <input type="radio" name="paper" value="grid" aria-label="Square grid" autocomplete="off">
+                <input type="radio" name="paper" value="grid" data-label="grid" autocomplete="off">
                 <span class="paper-sample" data-paper="grid"></span>
               </label>
               <label>
-                <input type="radio" name="paper" value="plain" aria-label="Plain white" autocomplete="off">
+                <input type="radio" name="paper" value="plain" data-label="plain" autocomplete="off">
                 <span class="paper-sample" data-paper="plain"></span>
               </label>
             </div>
           </div>
           <div class="preference-row">
-            <span id="handedness-label">Handedness</span>
+            <span id="handedness-label" data-message="handedness"></span>
             <div class="settings-samples" id="handedness" role="radiogroup" aria-labelledby="handedness-label">
               <label>
-                <input type="radio" name="handedness" value="left" aria-label="Left-handed" autocomplete="off">
+                <input type="radio" name="handedness" value="left" data-label="leftHand" autocomplete="off">
                 <span class="hand-sample" data-sheet-icon="hand"></span>
               </label>
               <label>
-                <input type="radio" name="handedness" value="right" aria-label="Right-handed" autocomplete="off" checked>
+                <input type="radio" name="handedness" value="right" data-label="rightHand" autocomplete="off" checked>
                 <span class="hand-sample" data-sheet-icon="hand"></span>
               </label>
             </div>
@@ -96,23 +94,23 @@
       </section>
     </div>
     <div id="settings-guide" class="settings-content" hidden>
-      <button id="guide-back" class="settings-action" type="button">Back to Croquis</button>
-      <h3>Draw and erase</h3>
-      <p>Drag one finger across the canvas to draw. To erase, choose the eraser and drag it over the marks you want to remove.</p>
-      <h3>Switch tools</h3>
-      <p>Tap the current tool, then tap the tool you want. You can also swipe left or right across the toolbar and release when your tool is centered.</p>
-      <h3>Pan and zoom</h3>
-      <p>Drag with two fingers to pan. Pinch them together to zoom out or spread them apart to zoom in.</p>
-      <h3>Undo and rewind</h3>
-      <p>Tap Undo to reverse your last edit. Drag up on the toolbar to preview an earlier version of your sketch. Drag back down to restore edits, then release to keep what you see. Releasing while “Clear canvas” is shown discards the drawing and its history.</p>
+      <button id="guide-back" class="settings-action" type="button" data-message="guideBack"></button>
+      <h3 data-message="guideDrawTitle"></h3>
+      <p data-message="guideDraw"></p>
+      <h3 data-message="guideToolsTitle"></h3>
+      <p data-message="guideTools"></p>
+      <h3 data-message="guidePanTitle"></h3>
+      <p data-message="guidePan"></p>
+      <h3 data-message="guideUndoTitle"></h3>
+      <p data-message="guideUndo"></p>
     </div>
   </section>
   <div id="controls" class="panel glass-panel">
     <button id="current" aria-controls="palette" aria-expanded="false"></button>
-    <button id="undo" aria-label="Undo" aria-hidden="true" disabled></button>
+    <button id="undo" data-label="undo" aria-hidden="true" disabled></button>
   </div>
   <div id="locate-panel" class="panel glass-panel" inert>
-    <button id="locate" aria-label="Locate drawing"></button>
+    <button id="locate" data-label="locate"></button>
   </div>
 </div>
 <script type="module" src="js/app.js"></script>

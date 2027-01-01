@@ -320,16 +320,17 @@ button:enabled:active { background: #f2f3f5; }
 #settings-guide h3 { margin: 8px 0 4px; font-size: 1em; }
 #settings-guide p { margin: 0 0 14px; }
 .preferences-group {
+  --preference-gap: clamp(12px, calc(50vw - 152px), 48px);
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
-  column-gap: 48px;
+  column-gap: var(--preference-gap);
 }
 .preference-row {
   display: grid;
   grid-column: 1 / -1;
   grid-template-columns: 7em minmax(0, 1fr);
   grid-template-columns: subgrid;
-  column-gap: 48px;
+  column-gap: var(--preference-gap);
   align-items: center;
   padding: 8px 12px;
 }
@@ -337,11 +338,7 @@ button:enabled:active { background: #f2f3f5; }
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
-  gap: 10px;
-}
-#accent-samples, #paper-samples {
-  grid-auto-flow: row;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18px), 1fr));
+  column-gap: min(10px, 10%);
 }
 .settings-samples label {
   position: relative;
@@ -364,7 +361,7 @@ button:enabled:active { background: #f2f3f5; }
 .settings-samples input:focus-visible + span { box-shadow: 0 0 0 6px #72727266; }
 .paper-sample { background: white 0 0 / 8px 8px; }
 .hand-sample { display: grid; place-items: center; background: white; }
-.hand-sample svg { width: 20px; height: 20px; }
+.hand-sample svg { width: 20px; max-width: 100%; height: 20px; }
 #handedness input[value="right"] + .hand-sample svg { scale: -1 1; }
 [data-paper="dots"] { background-image: var(--paper-dot); }
 [data-paper="lines"] { background-image: var(--paper-horizontal); }
@@ -433,7 +430,8 @@ button:enabled:active { background: #f2f3f5; }
   top: var(--position);
   left: 17px;
   transform: translateY(-50%);
-  white-space: nowrap;
+  width: max-content;
+  max-width: calc(100vw - var(--dock-left) - var(--dock-right) - 60px);
   padding: 7px 10px;
   border-radius: 10px;
   background: #232323;

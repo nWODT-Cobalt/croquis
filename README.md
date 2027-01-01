@@ -13,6 +13,8 @@ Open [Croquis](https://nwodt-cobalt.github.io/croquis/) on your phone while conn
 
 Launch Croquis from your home screen once while online. After that, you can sketch offline.
 
+Croquis uses the first supported language in your browser’s language preferences. English and French are available offline. If neither matches, Croquis uses English.
+
 ## Sketching
 
 - **Draw** with a wide, slightly translucent marker or a fine pen in black or your chosen accent color.
@@ -46,8 +48,10 @@ croquis/
 │       ├── canvas.js       Rendering and undo history
 │       ├── config.js       Ink colors, brush widths and opacity, toolbar colors
 │       ├── gestures.js     Drawing, panning and zooming
+│       ├── i18n.js         Language selection and formatting
 │       ├── icons.js        Lucide SVG icons
 │       ├── install.js      Browser install banner
+│       ├── locales/        English and French messages
 │       ├── settings.js     Drawing preferences and app sharing
 │       ├── toolbar.js      Palette and undo controls
 │       └── tools.js        Tool definitions and icons

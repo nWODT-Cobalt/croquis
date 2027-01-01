@@ -1,12 +1,13 @@
 import { config } from './config.js'
 import { lucideIcon } from './icons.js'
+import { setMessage } from './i18n.js'
 
 const accents = [
-  ['Blue', config.inks.accent],
-  ['Red', '#FF2400'],
-  ['Orange', '#FF8200'],
-  ['Lime', '#E3FC01'],
-  ['Green', '#00EA81']
+  ['blue', config.inks.accent],
+  ['red', '#FF2400'],
+  ['orange', '#FF8200'],
+  ['lime', '#E3FC01'],
+  ['green', '#00EA81']
 ]
 
 function setupShareApp() {
@@ -18,7 +19,7 @@ function setupShareApp() {
   share.onclick = async () => {
     if (sharing) return
     sharing = true
-    status.textContent = ''
+    setMessage(status)
     try {
       if (navigator.share && (!navigator.canShare || navigator.canShare(data))) {
         try {
@@ -29,9 +30,9 @@ function setupShareApp() {
         }
       }
       await navigator.clipboard.writeText(data.url)
-      status.textContent = 'Link copied.'
+      setMessage(status, 'shareCopied')
     } catch {
-      status.textContent = 'Couldn’t copy the link.'
+      setMessage(status, 'shareFailed')
     } finally {
       sharing = false
     }
@@ -72,9 +73,9 @@ export function setupSettings(canvas, setAccent) {
     slot.innerHTML = lucideIcon(slot.dataset.sheetIcon)
   })
 
-  accentSamples.innerHTML = accents.map(([name, color], index) => `
+  accentSamples.innerHTML = accents.map(([label, color], index) => `
     <label>
-      <input type="radio" name="accent" value="${color}" aria-label="${name}" autocomplete="off" ${index === 0 ? 'checked' : ''}>
+      <input type="radio" name="accent" value="${color}" data-label="${label}" autocomplete="off" ${index === 0 ? 'checked' : ''}>
       <span style="background-color: ${color}"></span>
     </label>
   `).join('')
