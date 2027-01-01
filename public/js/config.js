@@ -1,3 +1,6 @@
+// Gray shared by the About icons.
+const aboutIconGray = '#919191'
+
 export const config = {
   canvas: {
     // Locate camera animation in milliseconds, capped at 500. Use 0 for an instant fit.
@@ -22,7 +25,11 @@ export const config = {
     settings: { color: '#232323', strokeWidth: 2 },
     undo: { color: '#232323', strokeWidth: 2 },
     close: { color: '#232323', strokeWidth: 2 },
-    locate: { color: '#232323', strokeWidth: 2 }
+    locate: { color: '#232323', strokeWidth: 2 },
+    share: { color: aboutIconGray, strokeWidth: 2 },
+    guide: { color: aboutIconGray, strokeWidth: 2 },
+    build: { color: aboutIconGray, strokeWidth: 2 },
+    hand: { color: '#626262', strokeWidth: 2 }
   },
 
   glass: {

@@ -27,6 +27,11 @@ export function createToolbar(drawing, drawingActive) {
   const historyTrack = document.querySelector('#history-track')
   const historyPosition = document.querySelector('#history-position')
   const settings = document.querySelector('#settings')
+  const settingsTitle = document.querySelector('#settings-title')
+  const settingsHome = document.querySelector('#settings-home')
+  const guide = document.querySelector('#settings-guide')
+  const guideOpenButton = document.querySelector('#guide-open')
+  const guideBackButton = document.querySelector('#guide-back')
   const closeSettingsButton = document.querySelector('#settings-close')
   undo.innerHTML = lucideIcon('undo')
   locateButton.innerHTML = lucideIcon('locate')
@@ -163,24 +168,45 @@ export function createToolbar(drawing, drawingActive) {
       openSettings()
       return
     }
-    const closing = !carousel.hidden ? carousel : !palette.hidden ? palette : null
-    const from = closing?.getBoundingClientRect()
-    carousel.hidden = true
     selected = index
     current.innerHTML = icon(tools[index])
     current.ariaLabel = tools[index].name + ', choose tool'
     choices.slice(0, settingsIndex).forEach((button, i) => button.ariaPressed = i === index)
+    if (!carousel.hidden) {
+      closeIntoToolbar(carousel, config.toolbar.panelMorphDuration, focus)
+      return
+    }
+    const from = palette.hidden ? null : palette.getBoundingClientRect()
     showPalette(false)
     if (from) returnToToolbar(from)
     if (focus) current.focus()
   }
   select(selected)
 
+  function showGuide(open) {
+    settingsHome.hidden = open
+    guide.hidden = !open
+    settingsTitle.textContent = open ? 'User guide' : 'Croquis'
+  }
+
+  function backFromGuide() {
+    showGuide(false)
+    guideOpenButton.focus()
+  }
+
+  guideOpenButton.onclick = () => {
+    showGuide(true)
+    guide.scrollTop = 0
+    settingsTitle.focus()
+  }
+  guideBackButton.onclick = backFromGuide
+
   function openSettings() {
     const from = (carousel.hidden ? palette : carousel).getBoundingClientRect()
     carousel.hidden = true
     showPalette(false)
     controls.hidden = true
+    showGuide(false)
     settings.hidden = false
     morph(settings, from, config.toolbar.settingsMorphDuration)
     closeSettingsButton.focus()
@@ -264,7 +290,7 @@ export function createToolbar(drawing, drawingActive) {
         morph(history, from, config.toolbar.panelMorphDuration)
       }
     }
-    if (gesture.mode === 'tools') scrubTools(dx)
+    if (gesture.mode === 'tools') scrubTools(dock.dataset.hand === 'left' ? -dx : dx)
     if (gesture.mode === 'history' && historyLength) scrubHistory(-dy)
   }
 
@@ -319,8 +345,10 @@ export function createToolbar(drawing, drawingActive) {
   }
   dock.onkeydown = event => {
     if (event.key !== 'Escape') return
-    if (!settings.hidden) closeSettings()
-    else if (!palette.hidden) {
+    if (!settings.hidden) {
+      if (guide.hidden) closeSettings()
+      else backFromGuide()
+    } else if (!palette.hidden) {
       const from = palette.getBoundingClientRect()
       showPalette(false)
       returnToToolbar(from)

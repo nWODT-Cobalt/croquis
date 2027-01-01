@@ -46,8 +46,7 @@ jobs:
           if html.count(build_label) != 1:
               raise ValueError("Expected exactly one local build label")
           build_details = (
-              f'<span id="build-info">Build {run_number}</span> '
-              f'<span class="settings-footer-item"><span aria-hidden="true">•</span> '
+              f'<span id="build-info">#{run_number} <span aria-hidden="true">•</span> '
               f'Updated <time datetime="{today.isoformat()}">{date_label}</time></span>'
           )
 

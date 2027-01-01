@@ -1,4 +1,5 @@
 import { config } from './config.js'
+import { lucideIcon } from './icons.js'
 
 const accents = [
   ['Blue', config.inks.accent],
@@ -7,6 +8,35 @@ const accents = [
   ['Lime', '#E3FC01'],
   ['Green', '#00EA81']
 ]
+
+function setupShareApp() {
+  const share = document.querySelector('#share-app')
+  const status = document.querySelector('#share-status')
+  const data = { url: 'https://nwodt-cobalt.github.io/croquis/' }
+  let sharing = false
+
+  share.onclick = async () => {
+    if (sharing) return
+    sharing = true
+    status.textContent = ''
+    try {
+      if (navigator.share && (!navigator.canShare || navigator.canShare(data))) {
+        try {
+          await navigator.share(data)
+          return
+        } catch (error) {
+          if (error.name === 'AbortError') return
+        }
+      }
+      await navigator.clipboard.writeText(data.url)
+      status.textContent = 'Link copied.'
+    } catch {
+      status.textContent = 'Couldn’t copy the link.'
+    } finally {
+      sharing = false
+    }
+  }
+}
 
 function rememberChoice(samples, name, apply) {
   const storageKey = `croquis-${name}`
@@ -38,6 +68,10 @@ export function setupSettings(canvas, setAccent) {
   const accentSamples = document.querySelector('#accent-samples')
   const paperSamples = document.querySelector('#paper-samples')
 
+  document.querySelectorAll('#settings [data-sheet-icon]').forEach(slot => {
+    slot.innerHTML = lucideIcon(slot.dataset.sheetIcon)
+  })
+
   accentSamples.innerHTML = accents.map(([name, color], index) => `
     <label>
       <input type="radio" name="accent" value="${color}" aria-label="${name}" autocomplete="off" ${index === 0 ? 'checked' : ''}>
@@ -47,4 +81,7 @@ export function setupSettings(canvas, setAccent) {
 
   rememberChoice(accentSamples, 'accent', setAccent)
   rememberChoice(paperSamples, 'paper', pattern => canvas.dataset.paper = pattern)
+  const dock = document.querySelector('#dock')
+  rememberChoice(document.querySelector('#handedness'), 'handedness', hand => dock.dataset.hand = hand)
+  setupShareApp()
 }
