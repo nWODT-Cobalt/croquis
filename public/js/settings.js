@@ -39,7 +39,7 @@ function setupShareApp() {
   }
 }
 
-function rememberChoice(samples, name, apply) {
+function rememberChoice(select, name, apply) {
   const storageKey = `croquis-${name}`
   let saved
   try {
@@ -48,14 +48,15 @@ function rememberChoice(samples, name, apply) {
     // Use the default when browser storage is unavailable.
   }
 
-  const options = Array.from(samples.querySelectorAll('input[type="radio"]'))
+  const options = Array.from(select.options)
   const selected = options.find(option => option.value === saved)
-    ?? options.find(option => option.defaultChecked)
-  selected.checked = true
-  apply(selected.value)
+    ?? options.find(option => option.defaultSelected)
+    ?? options[0]
+  select.value = selected.value
+  apply(select.value)
 
-  samples.onchange = event => {
-    const { value } = event.target
+  select.onchange = () => {
+    const { value } = select
     apply(value)
     try {
       localStorage.setItem(storageKey, value)
@@ -65,24 +66,49 @@ function rememberChoice(samples, name, apply) {
   }
 }
 
+function setupPicker(select, name, renderPreview, apply) {
+  const preview = select.nextElementSibling
+  if (CSS.supports('appearance: base-select') && CSS.supports('selector(::picker(select))')) {
+    select.classList.add('visual-picker')
+    for (const option of select.options) {
+      const sample = preview.cloneNode(true)
+      sample.removeAttribute('id')
+      sample.removeAttribute('data-sheet-icon')
+      renderPreview(sample, option.value)
+
+      const label = document.createElement('span')
+      label.dataset.message = option.dataset.message
+      delete option.dataset.message
+      option.replaceChildren(sample, label)
+    }
+    select.onkeydown = event => {
+      if (event.key === 'Escape' && select.matches(':open')) event.stopPropagation()
+    }
+  }
+
+  rememberChoice(select, name, value => {
+    renderPreview(preview, value)
+    apply(value)
+  })
+}
+
 export function setupSettings(canvas, setAccent) {
-  const accentSamples = document.querySelector('#accent-samples')
-  const paperSamples = document.querySelector('#paper-samples')
+  const accentChoice = document.querySelector('#accent-choice')
+  const dock = document.querySelector('#dock')
 
   document.querySelectorAll('#settings [data-sheet-icon]').forEach(slot => {
     slot.innerHTML = lucideIcon(slot.dataset.sheetIcon)
   })
 
-  accentSamples.innerHTML = accents.map(([label, color], index) => `
-    <label>
-      <input type="radio" name="accent" value="${color}" data-label="${label}" autocomplete="off" ${index === 0 ? 'checked' : ''}>
-      <span style="background-color: ${color}"></span>
-    </label>
-  `).join('')
+  accentChoice.innerHTML = accents.map(([label, color]) =>
+    `<option value="${color}" data-message="${label}"></option>`
+  ).join('')
 
-  rememberChoice(accentSamples, 'accent', setAccent)
-  rememberChoice(paperSamples, 'paper', pattern => canvas.dataset.paper = pattern)
-  const dock = document.querySelector('#dock')
-  rememberChoice(document.querySelector('#handedness'), 'handedness', hand => dock.dataset.hand = hand)
+  setupPicker(accentChoice, 'accent',
+    (preview, color) => preview.style.backgroundColor = color, setAccent)
+  setupPicker(document.querySelector('#paper-choice'), 'paper',
+    (preview, pattern) => preview.dataset.paper = pattern, pattern => canvas.dataset.paper = pattern)
+  setupPicker(document.querySelector('#handedness-choice'), 'handedness',
+    (preview, hand) => preview.dataset.hand = hand, hand => dock.dataset.hand = hand)
   setupShareApp()
 }

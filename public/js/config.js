@@ -1,5 +1,5 @@
-// Gray shared by the About icons.
-const aboutIconGray = '#919191'
+// The About icons match their row labels by default.
+const aboutIconColor = 'currentColor'
 
 export const config = {
   canvas: {
@@ -25,10 +25,11 @@ export const config = {
     settings: { color: '#232323', strokeWidth: 2 },
     undo: { color: '#232323', strokeWidth: 2 },
     close: { color: '#232323', strokeWidth: 2 },
+    save: { color: '#fff', strokeWidth: 2 },
     locate: { color: '#232323', strokeWidth: 2 },
-    share: { color: aboutIconGray, strokeWidth: 2 },
-    guide: { color: aboutIconGray, strokeWidth: 2 },
-    build: { color: aboutIconGray, strokeWidth: 2 },
+    share: { color: aboutIconColor, strokeWidth: 1.5 },
+    guide: { color: aboutIconColor, strokeWidth: 1.5 },
+    build: { color: aboutIconColor, strokeWidth: 1.5 },
     hand: { color: '#626262', strokeWidth: 2 }
   },
 
@@ -40,9 +41,8 @@ export const config = {
     blurPx: 14,
     saturationPercent: 125,
 
-    // CSS colors with alpha. The Settings sheet uses the more opaque tint.
+    // CSS colors with alpha.
     toolbarTint: 'rgb(255 255 255 / 75%)',
-    settingsTint: 'rgb(255 255 255 / 95%)',
     rimColor: '#fff9',
 
     // CSS box-shadow values. Keep "inset" on the two inner rim shadows.
@@ -58,8 +58,9 @@ export const config = {
     carouselDividerColor: '#DEDEDE',
     clearDotColor: '#FF2400',
 
-    // Spring durations in milliseconds. Bounce and press scale are ratios.
+    // Animation durations in milliseconds. Bounce and press scale are ratios.
     panelMorphDuration: 280,
+    carouselSnapDuration: 120,
     settingsMorphDuration: 400,
     morphBounce: 0.22,
     pressScale: 0.88

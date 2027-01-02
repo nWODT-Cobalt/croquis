@@ -15,13 +15,12 @@ export default {
   undo: 'Undo',
   locate: 'Locate drawing',
   settings: 'Settings',
-  settingsClose: 'Close settings',
+  settingsSave: 'Save',
   about: 'About',
   shareApp: 'Share app',
   shareCopied: 'Link copied.',
   shareFailed: 'Couldn’t copy the link.',
   localPreview: 'Local preview',
-  buildUpdated: 'Updated',
   preferences: 'Preferences',
   accentColor: 'Accent color',
   blue: 'Blue',
@@ -46,10 +45,5 @@ export default {
   guidePanTitle: 'Pan and zoom',
   guidePan: 'Drag with two fingers to pan. Pinch them together to zoom out or spread them apart to zoom in.',
   guideUndoTitle: 'Undo and rewind',
-  guideUndo: 'Tap Undo to reverse your last edit. Drag up on the toolbar to preview an earlier version of your sketch. Drag back down to restore edits, then release to keep what you see. Releasing while “Clear canvas” is shown discards the drawing and its history.',
-  historyClear: 'Clear canvas',
-  historyCount_one: '{remaining}/{total} edit',
-  historyCount_other: '{remaining}/{total} edits',
-  historyCurrent_one: 'Go back to current — {remaining}/{total} edit',
-  historyCurrent_other: 'Go back to current — {remaining}/{total} edits'
+  guideUndo: 'Tap Undo to reverse your last edit. Drag up on the toolbar to preview an earlier version of your sketch. Drag back down to restore edits, then release to keep what you see. Release at the red dot to clear the drawing and its history.'
 }

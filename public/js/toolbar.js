@@ -1,7 +1,7 @@
 import { drawingTools, icon } from './tools.js'
 import { config } from './config.js'
 import { lucideIcon } from './icons.js'
-import { historyMessage, message, setMessage } from './i18n.js'
+import { message, setMessage } from './i18n.js'
 import { animate, spring } from '../vendor/motion.js'
 
 const settingsEntry = {
@@ -10,6 +10,7 @@ const settingsEntry = {
   markup: lucideIcon('settings')
 }
 const entryIcon = entry => entry.action ? entry.markup : icon(entry)
+const panelCloseEase = [0.32, 0.72, 0, 1]
 
 export function createToolbar(drawing, drawingActive) {
   let tools = drawingTools()
@@ -26,17 +27,16 @@ export function createToolbar(drawing, drawingActive) {
   const carouselTrack = document.querySelector('#carousel-track')
   const history = document.querySelector('#history')
   const historyTrack = document.querySelector('#history-track')
-  const historyPosition = document.querySelector('#history-position')
   const settings = document.querySelector('#settings')
   const settingsTitle = document.querySelector('#settings-title')
   const settingsHome = document.querySelector('#settings-home')
   const guide = document.querySelector('#settings-guide')
   const guideOpenButton = document.querySelector('#guide-open')
   const guideBackButton = document.querySelector('#guide-back')
-  const closeSettingsButton = document.querySelector('#settings-close')
+  const saveSettingsButton = document.querySelector('#settings-save')
   undo.innerHTML = lucideIcon('undo')
   locateButton.innerHTML = lucideIcon('locate')
-  closeSettingsButton.innerHTML = lucideIcon('close')
+  saveSettingsButton.innerHTML = lucideIcon('save')
   let selected = 0
   let historyLength = 0
   let gesture
@@ -52,13 +52,19 @@ export function createToolbar(drawing, drawingActive) {
     }
   }
 
+  function panelTransform(from, to) {
+    const x = dock.dataset.hand === 'left' ? to.right - from.right : to.left - from.left
+    const y = to.bottom - from.bottom
+    return `translate(${x}px, ${y}px) scale(${to.width / from.width}, ${to.height / from.height})`
+  }
+
   function morph(panel, from, duration) {
     returningPanel?.remove()
     panelMotions.get(panel)?.cancel()
     if (reducedMotion.matches) return
     const to = panel.getBoundingClientRect()
-    const start = `translateY(${from.bottom - to.bottom}px) scale(${from.width / to.width}, ${from.height / to.height})`
-    panelMotions.set(panel, animate(panel, { transform: [start, 'translateY(0px) scale(1, 1)'] }, {
+    const start = panelTransform(to, from)
+    panelMotions.set(panel, animate(panel, { transform: [start, 'translate(0px, 0px) scale(1, 1)'] }, {
       type: spring, duration: duration / 1000, bounce: config.toolbar.morphBounce
     }))
   }
@@ -101,23 +107,31 @@ export function createToolbar(drawing, drawingActive) {
     panel.inert = true
     panel.style.setProperty('--close-bottom', dock.getBoundingClientRect().bottom - from.bottom + 'px')
     panel.classList.add('closing-panel')
-    controls.style.visibility = 'hidden'
+    const crossfade = panel === carousel
+    controls.inert = true
+    if (!crossfade) controls.style.visibility = 'hidden'
     const surface = panel.getBoundingClientRect()
     const to = controls.getBoundingClientRect()
-    const start = `translateY(0px) scale(${from.width / surface.width}, ${from.height / surface.height})`
-    const end = `translateY(${to.bottom - surface.bottom}px) scale(${to.width / surface.width}, ${to.height / surface.height})`
+    const start = panelTransform(surface, from)
+    const end = panelTransform(surface, to)
     const children = Array.from(panel.children)
-    animate(children, { opacity: [1, 0] }, { duration: duration * 0.55 / 1000, ease: 'easeIn' })
+    const incoming = crossfade ? Array.from(controls.querySelectorAll('button:enabled')) : []
+    const seconds = duration / 1000
+    animate(children, { opacity: [1, 0] }, crossfade
+      ? { duration: seconds, ease: panelCloseEase }
+      : { duration: seconds * 0.55, ease: 'easeIn' })
+    if (crossfade) animate(incoming, { opacity: [0, 1] }, { duration: seconds, ease: panelCloseEase })
     animate(panel, { transform: [start, end] }, {
-      duration: duration / 1000,
-      ease: [0.32, 0.72, 0, 1],
+      duration: seconds,
+      ease: panelCloseEase,
       onComplete: () => {
         panel.hidden = true
         panel.classList.remove('closing-panel')
         panel.style.removeProperty('--close-bottom')
         panel.style.removeProperty('transform')
-        children.forEach(child => child.style.removeProperty('opacity'))
+        for (const child of [...children, ...incoming]) child.style.removeProperty('opacity')
         panel.inert = false
+        controls.inert = false
         controls.style.removeProperty('visibility')
         closingPanel = undefined
         if (restoreFocus) current.focus()
@@ -214,13 +228,13 @@ export function createToolbar(drawing, drawingActive) {
     showGuide(false)
     settings.hidden = false
     morph(settings, from, config.toolbar.settingsMorphDuration)
-    closeSettingsButton.focus()
+    saveSettingsButton.focus()
   }
 
   function closeSettings() {
     if (!closingPanel) closeIntoToolbar(settings, config.toolbar.settingsMorphDuration, true)
   }
-  closeSettingsButton.onclick = closeSettings
+  saveSettingsButton.onclick = closeSettings
 
   function scrubTools(delta) {
     const { slotWidth, wrapSpace } = gesture
@@ -246,7 +260,25 @@ export function createToolbar(drawing, drawingActive) {
       })
       gesture.selection = index
     }
-    carouselTrack.style.transform = `translateX(${center(nearest) - position}px)`
+    gesture.toolOffset = center(nearest) - position
+    carouselTrack.style.transform = `translateX(${gesture.toolOffset}px)`
+  }
+
+  function snapToTool({ selection, toolOffset }) {
+    if (!toolOffset || reducedMotion.matches) {
+      carouselTrack.style.transform = 'translateX(0px)'
+      select(selection)
+      return
+    }
+    closingPanel = carousel
+    animate(carouselTrack, { transform: [`translateX(${toolOffset}px)`, 'translateX(0px)'] }, {
+      duration: config.toolbar.carouselSnapDuration / 1000,
+      ease: 'easeOut',
+      onComplete: () => {
+        closingPanel = undefined
+        select(selection)
+      }
+    })
   }
 
   function scrubHistory(rise) {
@@ -260,7 +292,6 @@ export function createToolbar(drawing, drawingActive) {
     historyTrack.style.setProperty('--position', position + 'px')
     historyTrack.classList.toggle('at-clear', remaining === 0)
     historyTrack.classList.toggle('at-current', progress === 0)
-    historyPosition.textContent = historyMessage(remaining, historyLength)
     drawing.previewHistory(remaining)
   }
 
@@ -329,7 +360,8 @@ export function createToolbar(drawing, drawingActive) {
     if (!finished.mode) setPressed(finished.button, false)
 
     if (finished.mode === 'tools') {
-      select(released ? finished.selection : selected)
+      if (released) snapToTool(finished)
+      else select(selected)
     } else if (finished.mode === 'history') {
       if (finished.remaining !== undefined) {
         if (released) drawing.commitHistory(finished.remaining)
@@ -363,9 +395,6 @@ export function createToolbar(drawing, drawingActive) {
     selected: () => tools[selected],
     translate() {
       translateCurrentTool()
-      if (gesture?.remaining !== undefined) {
-        historyPosition.textContent = historyMessage(gesture.remaining, historyLength)
-      }
     },
     setAccent(color) {
       tools = drawingTools(color)

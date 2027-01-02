@@ -15,13 +15,12 @@ export default {
   undo: 'Annuler',
   locate: 'Retrouver le dessin',
   settings: 'Réglages',
-  settingsClose: 'Fermer les réglages',
+  settingsSave: 'Enregistrer',
   about: 'À propos',
   shareApp: 'Partager l’app',
   shareCopied: 'Lien copié.',
   shareFailed: 'Impossible de copier le lien.',
   localPreview: 'Aperçu local',
-  buildUpdated: 'Mis à jour le',
   preferences: 'Préférences',
   accentColor: 'Couleur d’accent',
   blue: 'Bleu',
@@ -46,12 +45,5 @@ export default {
   guidePanTitle: 'Se déplacer et zoomer',
   guidePan: 'Faites glisser deux doigts pour déplacer le dessin. Rapprochez-les pour réduire le zoom ou écartez-les pour l’agrandir.',
   guideUndoTitle: 'Annuler et remonter dans l’historique',
-  guideUndo: 'Touchez Annuler pour revenir sur la dernière modification. Balayez la barre d’outils vers le haut pour afficher un état antérieur du dessin. Redescendez pour rétablir des modifications, puis relâchez pour conserver l’état affiché. Si vous relâchez quand « Effacer le dessin » est affiché, le dessin et son historique sont supprimés.',
-  historyClear: 'Effacer le dessin',
-  historyCount_one: '{remaining}/{total} modification',
-  historyCount_other: '{remaining}/{total} modifications',
-  historyCurrent_one: 'Retour au dessin actuel — {remaining}/{total} modification',
-  historyCurrent_other: 'Retour au dessin actuel — {remaining}/{total} modifications',
-  historyCount_many: '{remaining}/{total} de modifications',
-  historyCurrent_many: 'Retour au dessin actuel — {remaining}/{total} de modifications'
+  guideUndo: 'Touchez Annuler pour revenir sur la dernière modification. Balayez la barre d’outils vers le haut pour afficher un état antérieur du dessin. Redescendez pour rétablir des modifications, puis relâchez pour conserver l’état affiché. Relâchez au point rouge pour effacer le dessin et son historique.'
 }

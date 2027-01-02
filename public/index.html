@@ -22,18 +22,17 @@
   <div id="history" class="panel glass-panel" aria-hidden="true" hidden>
     <div id="history-track">
       <span id="history-thumb"></span>
-      <span id="history-position"></span>
     </div>
   </div>
-  <section id="settings" class="panel glass-panel" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
+  <section id="settings" class="panel" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
     <header class="settings-header">
       <h2 id="settings-title" tabindex="-1">Croquis</h2>
-      <button id="settings-close" class="panel glass-panel" data-label="settingsClose"></button>
+      <button id="settings-save" class="panel glass-panel" type="button" data-label="settingsSave"></button>
     </header>
     <div id="settings-home" class="settings-content">
       <section aria-labelledby="about-title">
         <h3 class="settings-section-title" id="about-title" data-message="about"></h3>
-        <div class="settings-group">
+        <div class="settings-group about-group">
           <button id="guide-open" class="settings-row" type="button" aria-controls="settings-guide">
             <span class="settings-row-label"><span data-sheet-icon="guide"></span><span data-message="guideTitle"></span></span>
           </button>
@@ -53,42 +52,27 @@
         <h3 class="settings-section-title" id="preferences-title" data-message="preferences"></h3>
         <div class="settings-group preferences-group">
           <div class="preference-row">
-            <span id="accent-label" data-message="accentColor"></span>
-            <div class="settings-samples" id="accent-samples" role="radiogroup" aria-labelledby="accent-label"></div>
+            <label for="accent-choice" data-message="accentColor"></label>
+            <select id="accent-choice" autocomplete="off"></select>
+            <span id="accent-preview" class="preference-preview" aria-hidden="true"></span>
           </div>
           <div class="preference-row">
-            <span id="paper-label" data-message="paperPattern"></span>
-            <div class="settings-samples" id="paper-samples" role="radiogroup" aria-labelledby="paper-label">
-              <label>
-                <input type="radio" name="paper" value="dots" data-label="dots" autocomplete="off" checked>
-                <span class="paper-sample" data-paper="dots"></span>
-              </label>
-              <label>
-                <input type="radio" name="paper" value="lines" data-label="lines" autocomplete="off">
-                <span class="paper-sample" data-paper="lines"></span>
-              </label>
-              <label>
-                <input type="radio" name="paper" value="grid" data-label="grid" autocomplete="off">
-                <span class="paper-sample" data-paper="grid"></span>
-              </label>
-              <label>
-                <input type="radio" name="paper" value="plain" data-label="plain" autocomplete="off">
-                <span class="paper-sample" data-paper="plain"></span>
-              </label>
-            </div>
+            <label for="paper-choice" data-message="paperPattern"></label>
+            <select id="paper-choice" autocomplete="off">
+              <option value="dots" data-message="dots" selected></option>
+              <option value="lines" data-message="lines"></option>
+              <option value="grid" data-message="grid"></option>
+              <option value="plain" data-message="plain"></option>
+            </select>
+            <span id="paper-preview" class="preference-preview paper-sample" data-paper="dots" aria-hidden="true"></span>
           </div>
           <div class="preference-row">
-            <span id="handedness-label" data-message="handedness"></span>
-            <div class="settings-samples" id="handedness" role="radiogroup" aria-labelledby="handedness-label">
-              <label>
-                <input type="radio" name="handedness" value="left" data-label="leftHand" autocomplete="off">
-                <span class="hand-sample" data-sheet-icon="hand"></span>
-              </label>
-              <label>
-                <input type="radio" name="handedness" value="right" data-label="rightHand" autocomplete="off" checked>
-                <span class="hand-sample" data-sheet-icon="hand"></span>
-              </label>
-            </div>
+            <label for="handedness-choice" data-message="handedness"></label>
+            <select id="handedness-choice" autocomplete="off">
+              <option value="left" data-message="leftHand"></option>
+              <option value="right" data-message="rightHand" selected></option>
+            </select>
+            <span id="handedness-preview" class="preference-preview hand-sample" data-sheet-icon="hand" aria-hidden="true"></span>
           </div>
         </div>
       </section>

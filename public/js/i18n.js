@@ -1,10 +1,9 @@
 import en from './locales/en.js'
+import es from './locales/es.js'
 import fr from './locales/fr.js'
 
-const catalogs = { en, fr }
+const catalogs = { en, es, fr }
 let language
-let numbers
-let plurals
 
 export function updateLanguage() {
   const preferred = navigator.languages?.length ? navigator.languages : [navigator.language]
@@ -13,8 +12,6 @@ export function updateLanguage() {
     .find(tag => Object.hasOwn(catalogs, tag)) ?? 'en'
   if (language === nextLanguage) return false
   language = nextLanguage
-  numbers = new Intl.NumberFormat(language)
-  plurals = new Intl.PluralRules(language)
   document.documentElement.lang = language
   return true
 }
@@ -30,14 +27,6 @@ export function setMessage(element, key, fallback = '') {
   element.textContent = key ? message(key) : fallback
 }
 
-export function historyMessage(remaining, total) {
-  if (!remaining) return message('historyClear')
-  const key = remaining === total ? 'historyCurrent' : 'historyCount'
-  const form = plurals.select(total)
-  const pluralKey = Object.hasOwn(catalogs[language], `${key}_${form}`) ? `${key}_${form}` : `${key}_other`
-  return message(pluralKey, { remaining: numbers.format(remaining), total: numbers.format(total) })
-}
-
 export function translatePage() {
   document.querySelectorAll('[data-message]').forEach(element => {
     element.textContent = message(element.dataset.message)
@@ -45,9 +34,4 @@ export function translatePage() {
   document.querySelectorAll('[data-label]').forEach(element => {
     element.setAttribute('aria-label', message(element.dataset.label))
   })
-  const buildDate = document.querySelector('#build-info time')
-  if (buildDate) {
-    const dates = new Intl.DateTimeFormat(language, { dateStyle: 'long', timeZone: 'UTC' })
-    buildDate.textContent = dates.format(new Date(buildDate.dateTime))
-  }
 }

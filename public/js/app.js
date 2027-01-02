@@ -16,7 +16,6 @@ root.style.setProperty('--clear-dot', clearDotColor)
 const glass = config.glass
 root.style.setProperty('--glass-filter', `blur(${glass.blurPx}px) saturate(${glass.saturationPercent}%)`)
 root.style.setProperty('--glass-toolbar-tint', glass.toolbarTint)
-root.style.setProperty('--glass-settings-tint', glass.settingsTint)
 root.style.setProperty('--glass-rim', glass.rimColor)
 root.style.setProperty('--glass-shadows', [
   glass.rimHighlight, glass.rimShade, glass.ambientShadow, glass.contactShadow
